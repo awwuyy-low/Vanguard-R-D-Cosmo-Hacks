@@ -1,12 +1,14 @@
 # School Tycoon · Lunch Rush
 
-**Vanguard R&D · Cosmo Hacks 2026**
+**Vanguard R&D · Cosmo Hacks 2026 · Version 0.4**
+
+### [Play the game](https://awwuyy-low.github.io/Vanguard-R-D-Cosmo-Hacks/) · [Plan a real school lunch](https://awwuyy-low.github.io/Vanguard-R-D-Cosmo-Hacks/?mode=school) · [Watch the 2:34 demo](https://awwuyy-low.github.io/Vanguard-R-D-Cosmo-Hacks/docs/demo.html)
 
 The bell rings in fifteen minutes. There are 120 students, 36 chairs and one cashier. Should you buy tables, pay for another cashier or let a class leave early?
 
-[Download the game (ZIP)](https://github.com/awwuyy-low/Vanguard-R-D-Cosmo-Hacks/raw/refs/heads/main/dist/School-Tycoon.zip) · [Watch the 2:08 demo](https://raw.githubusercontent.com/awwuyy-low/Vanguard-R-D-Cosmo-Hacks/main/dist/School-Tycoon-demo.mp4) · [Project overview](docs/project.md)
+[Download the game (ZIP)](https://github.com/awwuyy-low/Vanguard-R-D-Cosmo-Hacks/raw/refs/heads/main/dist/School-Tycoon.zip) · [Project overview](docs/project.md)
 
-Extract the ZIP and open **School-Tycoon.html** in a modern browser. Select **EN** in the top right for English or **RU** for Russian. No account, installation or internet connection is needed to play. Progress stays in browser storage where available. The demo has English captions and no audio.
+Play in a browser or extract the ZIP and open **School-Tycoon.html** in a modern browser. Select **EN** in the top right for English or **RU** for Russian. No account, installation or internet connection is needed to play. Progress stays in browser storage where available. The demo includes English captions, chapter links and in-game sounds.
 
 ![A school lunch queue with live checkout, serving and seat counts](docs/lunch.png)
 
@@ -18,7 +20,19 @@ A long line is easy to spot. Its cause is harder to see. Students can use School
 
 **For a full week**, start on Monday. Buy equipment, plan lessons, hire staff and make up to two decisions during lunch. The administration runs a second school with the same students, funds and events. Review both schools in **Charts**. Try **What if…** to change lunch timing without overwriting the original report.
 
+## My real school
+
+[Open the planner](https://awwuyy-low.github.io/Vanguard-R-D-Cosmo-Hacks/?mode=school). Enter aggregate estimates for your school. Choose a row to compare a staffed till, more seating or staggered arrivals. Set a target, inspect the queues minute by minute and export a CSV or print the comparison. The planner pauses your game. It stores only numerical settings on the device and does not require student names.
+
+![Comparing cafeteria options for 450 students](docs/planner.png)
+
+In the example, four waves raise the number finishing from 194 to 392 out of 450. Each pupil still gets 20 minutes, but the cafeteria needs to stay open for 35 minutes. How much timetable flexibility does the school have?
+
 **For teachers**, the [classroom kit (ZIP)](https://github.com/awwuyy-low/Vanguard-R-D-Cosmo-Hacks/raw/refs/heads/main/dist/Classroom-kit.zip) includes two printable forms, a [facilitator guide](docs/classroom.md) and an offline score calculator. The [simulation notes](docs/model.md) explain the model and its limitations.
+
+## Campaign calendar
+
+Play the same week again or select **New events** at restart to try another of 24 calendars. A grant, rain, a visiting mentor and late supplies change how much you can accomplish. The two schools always get the same events. A first extension costs class time. Repeated extensions also wear out teachers and lower student wellbeing.
 
 | Day | Decision |
 | --- | --- |
@@ -54,6 +68,7 @@ Optional browser checks require `playwright-core` and `CHROMIUM_PATH` pointing t
 node tests/browser.cjs dist/School-Tycoon.html
 node tests/monday.cjs dist/School-Tycoon.html
 node tests/campaign.cjs dist/School-Tycoon.html
+node tests/planner.cjs dist/School-Tycoon.html
 ```
 
 The simulation uses plain JavaScript. Canvas 2D draws the school and DOM controls present the schedule and reports. The bundled fonts are [Nunito](assets/Nunito-LICENSE.txt) and [Lilita One](assets/Lilita-LICENSE.txt), distributed under the SIL Open Font License.

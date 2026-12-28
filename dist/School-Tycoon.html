@@ -279,6 +279,109 @@ details{margin:.6rem 0}
  header .pill{padding-inline:.52rem;font-size:1.06rem}
 }
 
+
+/* Real school planning desk */
+#labEntry{position:absolute;right:var(--pad);top:6.4rem;pointer-events:auto;font-size:1.04rem;min-height:2.92rem;border-radius:1.4rem;padding:.45rem .95rem .72rem;gap:.42rem}
+#labEntry svg{width:1.85rem;height:1.85rem}
+.language{font-size:1.1rem;font-weight:1000}
+#lab{width:min(96vw,75rem);max-height:95dvh;padding:0;scrollbar-width:thin;font-size:1rem}
+#lab .labhead{position:sticky;top:0;z-index:2;left:0;transform:none;justify-content:space-between;width:100%;height:auto;padding:.8rem 1.4rem;background:var(--ink);color:white}
+.labhead>div{display:flex;align-items:center;gap:.65rem}
+.labhead h2{margin:0;font-size:1.58rem}
+.labhead>div:first-child svg{width:2.5rem;height:2.5rem}
+.labhead button{font-size:1rem;border-radius:.85rem;background:#385374;padding:.5rem .85rem}
+#labPrint{background:var(--gold);color:var(--ink)}
+#labExit{border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;padding:.4rem}
+#labExit svg{width:1.44rem;height:1.44rem}
+.labgrid{display:grid;grid-template-columns:21rem 1fr;gap:1.4rem;padding:1.2rem 1.4rem 1.35rem}
+.labgrid h3{line-height:1.15;font-size:1.24rem;margin:0;font-weight:1000}
+.labform{padding-right:1.3rem;border-right:.14rem dashed #d2cfbf}
+.labform p,.labnote{font-size:.91rem;color:#45607b;line-height:1.26;font-weight:760;margin:.52rem 0}
+#labFields,#labFields details div{display:grid;grid-template-columns:1fr 1fr;gap:.72rem}
+#labFields label{font-weight:900;font-size:.96rem;min-width:0}
+#labFields input{display:block;font:inherit;font-size:1.16rem;width:100%;padding:.3rem .55rem;background:white;color:var(--ink);border:.14rem solid #9bb0c1;box-shadow:inset 0 .15rem #edf2f5;border-radius:.78rem;margin-top:.2rem}
+#labFields input:invalid{border-color:#b23c25;background:#fff2df}
+#labFields details{grid-column:1/-1;margin:0}
+#labFields summary{margin:.26rem 0}
+#labError{color:#b23c25}
+.resetlab{color:#2366a2;display:flex;align-items:center;gap:.3rem}
+.resetlab svg{width:1.28rem}
+.labresults{min-width:0}
+.labmetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.labmetrics>div{display:grid;padding:.6rem .65rem;background:#daecff;border-radius:.9rem}
+.labmetrics>div:nth-child(3){background:#ffe5c5}
+.labmetrics>div:last-child{background:#ece4ff}
+.labmetrics>div.hit{background:#c7f4dd}
+.labmetrics>div.low{background:#ffd8ce}
+.labmetrics b{font-size:1.32rem;letter-spacing:-.03em}
+.labmetrics small,.labcap small{font-size:.87rem;font-weight:850}
+.labcap,.legend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 .25rem}
+.labcap>b{color:#20679d}
+.scenario{display:grid;grid-template-columns:31% 1fr 12% 15%;gap:.32rem;width:100%;align-items:center;text-align:right;padding:.26rem .6rem;border-radius:.64rem;border:.125rem solid transparent;font-size:.99rem}
+.scenario>:first-child{text-align:left}
+.scenario.headings{font-size:.85rem;color:#476683;padding-block:.1rem}
+.scenario[aria-pressed=true]{background:#fff0b8;border-color:#e9b139}
+.scenario[aria-pressed=false]:hover{background:#deedff}
+.scenario:not(.headings)>span:first-of-type{position:relative;text-align:left;background:#e0ebf7;border-radius:.38rem;overflow:hidden}
+.scenario i{position:absolute;inset:0 auto 0 0;background:#90c7ff;border-radius:.38rem}
+.scenario[aria-pressed=true] i{background:#65ddb2}
+.scenario strong{position:relative;padding-inline:.52rem;font-weight:1000}
+.plot{border:.11rem solid #b7c8d9;background:white;border-radius:.86rem;padding:.32rem .76rem}
+.plot svg{display:block;width:100%;font:800 13px Nunito;fill:#344b69}
+.legend{font-size:.85rem;margin:0}
+.legend b{font-size:.92rem}
+.lab-insight{font-weight:950;margin-top:.5rem;padding:.56rem .75rem;background:#dff2ee;border-radius:.76rem;line-height:1.24}
+.lab-insight div{font-weight:800;font-size:.93rem;margin-top:.22rem}
+#paper{display:none}
+@media(max-width:800px) and (orientation:portrait){
+ #labEntry{top:2rem;left:calc(50% + .35rem);right:auto;transform:translateX(-50%);font-size:.96rem;max-width:12rem;line-height:1.12;gap:0;padding:.55rem .56rem .75rem}
+ #labEntry svg{display:none}
+ #lab{width:97vw;font-size:1.16rem}
+ #lab .labhead{padding:.68rem;gap:.4rem}
+ #lab .labhead>div:first-child svg{display:none}
+ #lab .labhead h2{font-size:1.38rem}
+ #lab .labhead button{white-space:nowrap;padding:.62rem}
+ .labgrid{grid-template-columns:1fr;padding:.85rem;gap:.8rem}
+ .labform{border-right:0;padding:0}
+ #labFields{grid-template-columns:repeat(4,1fr);gap:.42rem}
+ #labFields label{display:grid;font-size:1rem;align-content:space-between;line-height:1.18}
+ #labFields input{font-size:1.4rem;padding:.42rem}
+ #labFields details{grid-column:3/5}
+ #labFields details[open]{grid-column:1/-1}
+ .labmetrics{grid-template-columns:repeat(2,1fr)}
+ .scenario{font-size:1.09rem;padding:.56rem .38rem}
+ .labform p,.labnote,.labmetrics small,.legend span{font-size:1.04rem}
+}
+@media print{
+ body.lab-open,html:has(.lab-open){background:white;position:static;overflow:visible;display:block;height:auto;font-size:11pt}
+ .lab-open main,.lab-open dialog,.lab-open dialog::backdrop{display:none!important}
+ #paper{display:block;print-color-adjust:exact}
+ #paper h1{font-size:18pt}
+ #paper p{font-size:10pt}
+ #paper .labcap small{display:none}
+}
+
+
+.victory{padding:.6rem 1rem;border:var(--line) solid var(--ink);border-radius:.9rem;background:linear-gradient(110deg,#ffe58a,#fffbdf)}
+.victory b:first-child:before{content:"★ ";color:#92610a}
+@media(prefers-reduced-motion:no-preference){
+ .victory{animation:appear .35s ease-out}
+ .pair i,.scenario i{transform-origin:left;animation:bar-in .36s ease-out}
+ @keyframes bar-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+@media(max-width:680px) and (orientation:portrait){
+ #labEntry{left:50%;width:28vw;top:1.6rem;font-size:.96rem}
+ #tools{gap:.48rem}
+ .brand{width:min(30vw,12rem)}
+ #tools .round{width:min(9.2vw,3.45rem);height:min(9.2vw,3.45rem)}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #labEntry{font-size:.9rem}
+ .labhead>div{gap:.35rem}
+ #lab .labhead button{font-size:.88rem}
+}
+
 </style>
 </head>
 <body>
@@ -297,7 +400,7 @@ details{margin:.6rem 0}
 </svg>
 </div>
 <header id="header"></header>
-<div id="tools"></div>
+<div id="tools"></div><button id="labEntry" data-act="lab" class="btn primary"></button>
 <aside id="info" class="panel"></aside>
 <div id="markers"></div>
 <div id="message"></div>
@@ -306,6 +409,272 @@ details{margin:.6rem 0}
 </div>
 </main>
 <dialog id="modal"></dialog>
+<dialog id="lab" aria-labelledby="lab-title"></dialog><div id="paper"></div>
+<script>
+// Standalone school planner. Times inside the model are exact integer ticks.
+(() => {
+  'use strict';
+
+  const bounds = {
+    students: [1, 3000], minutes: [5, 60], seats: [1, 1500],
+    tills: [1, 20], rate: [1, 60], kitchen: [1, 200],
+    eat: [1, 30], waves: [1, 5], gap: [1, 20]
+  };
+  const stages = ['kitchen', 'cash', 'seats'];
+  const tenth = x => Math.round(x * 10) / 10;
+  function check(config) {
+    for (const [key, [lo, hi]] of Object.entries(bounds)) {
+      const n = config?.[key];
+      if (!Number.isInteger(n) || n < lo || n > hi) {
+        throw new RangeError(key + ' must be an integer in [' + lo + ', ' + hi + ']');
+      }
+    }
+  }
+
+  // FCFS at each stage. Arrivals and deadlines are nondecreasing, and all
+  // servers within a stage have equal service time. Even an interrupted
+  // service therefore releases its slot in assignment order. A ring of
+  // release times gives the earliest available slot in constant time.
+  function station(capacity, service) {
+    const releases = new Int32Array(capacity);
+    let next = 0;
+    return (arrival, deadline) => {
+      const start = Math.max(arrival, releases[next]);
+      const stop = Math.min(start + service, deadline);
+      releases[next] = stop;
+      next = (next + 1) % capacity;
+      return start;
+    };
+  }
+
+  // Occupancy and waiting intervals are half-open. A service completed
+  // exactly at a bell counts, and the pupil releases the slot immediately.
+  function simulate(c, collect = false, unlimited = '') {
+    const ticks = c.rate * c.kitchen;
+    const eatTime = c.eat * ticks;
+    const duration = (c.waves - 1) * c.gap + c.minutes;
+    const kitchen = station(unlimited === 'kitchen' ? c.students : 1, c.rate);
+    const cash = station(unlimited === 'cash' ? c.students : c.tills, c.kitchen);
+    const seats = station(unlimited === 'seats' ? c.students : c.seats, eatTime);
+    const timeline = collect && Array.from({length:duration + 1}, (_, minute) =>
+      ({minute, kitchen:0, cash:0, seats:0, occupied:0, eaten:0}));
+    const lines = collect && Object.fromEntries(stages.map(k =>
+      [k, {ends:[], freed:0, wait:0, peak:0}]));
+    const groups = [];
+    const minuteAt = t => Math.ceil(t / ticks);
+    function interval(key, begin, end) {
+      if (end <= begin) return;
+      timeline[minuteAt(begin)][key]++;
+      timeline[minuteAt(end)][key]--;
+      if (key === 'occupied') return;
+      const q = lines[key];
+      q.wait += end - begin;
+      // Exact peak, including queues that last less than a minute.
+      while (q.freed < q.ends.length && q.ends[q.freed] <= begin) q.freed++;
+      q.ends.push(end);
+      q.peak = Math.max(q.peak, q.ends.length - q.freed);
+    }
+    let eaten = 0, unserved = 0, noSeat = 0, unfinished = 0;
+    for (let i = 0; i < c.waves; i++) {
+      const size = Math.floor(c.students / c.waves) + Number(i < c.students % c.waves);
+      const start = i * c.gap;
+      const begin = start * ticks, end = (start + c.minutes) * ticks;
+      const before = eaten;
+      for (let j = 0; j < size; j++) {
+        const prep = kitchen(begin, end);
+        if (collect) interval('kitchen', begin, prep);
+        const tray = prep + c.rate;
+        if (tray >= end) { unserved++; continue; }
+        const checkout = cash(tray, end);
+        if (collect) interval('cash', tray, checkout);
+        const paid = checkout + c.kitchen;
+        if (paid > end) { unserved++; continue; }
+        const sit = seats(paid, end);
+        if (collect) interval('seats', paid, sit);
+        if (sit >= end) { noSeat++; continue; }
+        const finish = sit + eatTime;
+        if (collect) interval('occupied', sit, Math.min(end, finish));
+        if (finish > end) { unfinished++; continue; }
+        eaten++;
+        if (collect) timeline[minuteAt(finish)].eaten++;
+      }
+      if (collect) groups.push({students:size, eaten:eaten-before,
+        percent:size ? tenth(100 * (eaten-before) / size) : 0,
+        start, end:start+c.minutes});
+    }
+    if (!collect) return eaten;
+    const fields = [...stages, 'occupied', 'eaten'];
+    for (let i = 1; i <= duration; i++) {
+      for (const k of fields) timeline[i][k] += timeline[i-1][k];
+    }
+    let bottleneck = 'none';
+    if (eaten < c.students) {
+      if (eaten === 0) bottleneck = 'time';
+      else {
+        // Compare independent capacity changes, retaining the original
+        // per-pupil service time and every other constraint.
+        const rates = {kitchen:c.kitchen, cash:c.rate*c.tills, seats:c.seats/c.eat};
+        const effects = stages.map(k => ({
+          key:k, gain:simulate(c, false, k)-eaten, rate:rates[k], wait:lines[k].wait
+        }));
+        effects.sort((a,b) => b.gain-a.gain || a.rate-b.rate || b.wait-a.wait);
+        bottleneck = effects[0].key;
+      }
+    }
+    return {
+      students:c.students, eaten, percent:tenth(eaten*100/c.students),
+      missed:c.students-eaten, unserved, noSeat, unfinished,
+      avgWait:tenth(stages.reduce((acc,k) => acc+lines[k].wait,0)/ticks/c.students),
+      peak:Object.fromEntries(stages.map(k => [k,lines[k].peak])),
+      bottleneck, duration, timeline, groups
+    };
+  }
+
+  function run(config) {
+    check(config);
+    return simulate(config, true);
+  }
+
+  function minSeats(config, targetPercent = 80) {
+    check(config);
+    if (!Number.isFinite(targetPercent) || targetPercent < 0 || targetPercent > 100) {
+      throw new RangeError('targetPercent must be between 0 and 100');
+    }
+    const reaches = seats => simulate({...config, seats}) * 100 / config.students >= targetPercent;
+    // Extra seats cannot delay any pupil in the ordered stream.
+    let lo = 1, hi = Math.min(bounds.seats[1], config.students);
+    if (!reaches(hi)) return null;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (reaches(mid)) hi = mid;
+      else lo = mid + 1;
+    }
+    return lo;
+  }
+
+  const SchoolLab = Object.freeze({run, minSeats});
+  if (typeof window !== 'undefined') window.SchoolLab = SchoolLab;
+  if (typeof module !== 'undefined' && module.exports) module.exports = SchoolLab;
+})();
+
+</script><script>
+// Independent planning tool. Only numeric settings are stored locally.
+function openSchoolLab(root,t,icon){
+ const storageKey='school.lab.v1';
+ const field=(label,initial,min,max)=>({label,initial,min,max});
+ const fields={
+  students:field(t('Ученики','Students'),450,1,3000),minutes:field(t('Обед, мин','Break, min'),20,5,60),
+  seats:field(t('Места','Seats'),100,1,1500),eat:field(t('На еду, мин','Eating, min'),7,1,30),
+  tills:field(t('Кассы','Tills'),2,1,20),rate:field(t('На кассу / мин','Per till / min'),8,1,60),
+  kitchen:field(t('Кухня / мин','Kitchen / min'),20,1,200),waves:field(t('Волны','Waves'),1,1,5),
+  gap:field(t('Интервал, мин','Gap, min'),5,1,20),target:field(t('Цель, %','Target, %'),80,1,100),
+  tillCost:field(t('Ещё касса','Extra till'),700,0,100000),seatCost:field(t('Одно место','One seat'),30,0,100000)
+ };
+ const labels=Object.keys(fields);
+ const defaults=Object.fromEntries(labels.map(k=>[k,fields[k].initial]));
+ let saved;
+ try{saved=JSON.parse(localStorage.getItem(storageKey))}catch{}
+ const valid=(k,n)=>Number.isInteger(n)&&n>=fields[k].min&&n<=fields[k].max;
+ const initial=labels.every(k=>valid(k,saved?.[k]))?saved:defaults;
+ const title=t('Моя настоящая школа','My real school');
+ const input=k=>{
+   const {label,min,max}=fields[k];
+   return '<label>'+label+'<input name="'+k+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" step="1" required value="'+initial[k]+'" title="'+min+'–'+max+'"></label>';
+ };
+ const assumptions=t('Упрощённая модель. Ученики каждой волны приходят вместе и уходят по своему звонку. Порций хватает, ходьба не учитывается. Это расчёт для обсуждения, а не прогноз для конкретной школы.',
+ 'A simplified model. Students arrive together in each wave and leave at their own bell. It assumes enough meals and no walking time. Use these estimates for discussion, not as a forecast.');
+ const costNote=t('Условные цены. Изменение расписания без закупок требует согласования уроков.','Illustrative costs. Staggering arrivals requires timetable changes even when purchases cost nothing.');
+ const heading='<header class="labhead"><div>'+icon('tray')+'<h2 id="lab-title">'+title+'</h2></div><div><button type="button" id="labPrint">'+t('Печать / PDF','Print / PDF')+'</button><button type="button" id="labCsv">CSV ↓</button><button id="labExit" aria-label="'+t('Закрыть','Close')+'">'+icon('close')+'</button></div></header>';
+ root.innerHTML=heading+'<div class="labgrid"><section class="labform"><h3>'+t('Параметры столовой','Your cafeteria')+'</h3><p>'+t('Введи данные своей школы. Скорость — человек в минуту.','Enter your school’s numbers. Rates are students per minute.')+'</p><form id="labFields">'+labels.slice(0,10).map(input).join('')+
+ '<details><summary>'+t('Цены для сравнения','Compare costs')+'</summary><div>'+labels.slice(10).map(input).join('')+'</div><p>'+costNote+'</p></details></form><p id="labError" role="alert"></p><button class="resetlab" id="labReset">'+icon('again')+t('Вернуть пример','Restore example')+'</button></section>'+
+ '<section class="labresults"><div id="labOutput"></div><p class="labnote">'+assumptions+'</p></section></div>';
+ const get=id=>root.querySelector('#'+id);
+ const form=get('labFields'),out=get('labOutput');
+ const fmt=n=>n.toLocaleString(t('ru-RU','en-US'),{maximumFractionDigits:1});
+ const text={kitchen:t('Раздача','Serving'),cash:t('Кассы','Tills'),seats:t('Места','Seats'),time:t('Время','Time'),none:t('Все успели','All finished')};
+ const chartTitle=t('Очередь по минутам','Queue by minute');
+ const keyNames=['kitchen','cash','seats'];
+ const curves=['#2759bd','#ce5729','#058466'];
+ const head=t(['Вариант','Поели','Мин¹','Цена'],['Scenario','Finished','Min¹','Cost']);
+ const axis=t('мин','min');
+ const titleNow=t('Как сейчас','As entered');
+ let c,rows=[],selected=0,timer;
+ function chart(r){
+   const W=580,H=92,max=Math.max(1,...keyNames.map(k=>r.peak[k]));
+   const x=m=>38+m/r.duration*(W-58), y=n=>H-18-n/max*(H-30);
+   let svg='<svg role="img" aria-label="'+chartTitle+'" viewBox="0 0 '+W+' '+H+'">';
+   for(const n of [...new Set([0,Math.round(max/2),max])])svg+='<path d="M38 '+y(n)+' H560" stroke="#d4dfeb"/><text x="31" y="'+(y(n)+4)+'" text-anchor="end">'+n+'</text>';
+   for(const m of [0,Math.floor(r.duration/2),r.duration])svg+='<text x="'+x(m)+'" y="90" text-anchor="middle">'+m+'</text>';
+   keyNames.forEach((k,i)=>{svg+='<polyline fill="none" stroke="'+curves[i]+'" stroke-width="3" stroke-linejoin="round" points="'+r.timeline.map(s=>x(s.minute)+','+y(s[k])).join(' ')+'"/>'});
+   return '<div class="plot"><div class="legend"><b>'+chartTitle+'</b>'+keyNames.map((k,i)=>'<span style="color:'+curves[i]+'">'+text[k]+' · '+r.peak[k]+'</span>').join('')+'</div>'+svg+'</svg></div>';
+ }
+ function render(){
+   const {r,name,config}=rows[selected],base=rows[0].r;
+   const more=r.eaten-base.eaten;
+   const min=SchoolLab.minSeats(config,c.target);
+   const meets=r.eaten*100>=c.target*c.students;
+   const metric=(label,value,cls='')=>'<div class="'+cls+'"><small>'+label+'</small><b>'+value+'</b></div>';
+   const caption=t('Выбери строку для разбора','Select a row to inspect');
+   const best=rows.filter(x=>x.r.eaten*100>=c.students*c.target).sort((a,b)=>a.cost-b.cost||a.r.duration-b.r.duration)[0];
+   out.innerHTML='<div class="labmetrics" aria-live="polite">'+metric(t('Успели','Finished'),r.eaten+' / '+c.students)+metric(t('Доля','Share'),fmt(r.percent)+'%',meets?'hit':'low')+
+    metric(t('Ждали в среднем','Avg. wait'),fmt(r.avgWait)+' '+axis)+metric(t('Ограничение','Bottleneck'),text[r.bottleneck])+'</div>'+
+    '<div class="labcap"><h3>'+t('Что изменится?','What changes?')+'</h3><small>'+caption+'</small></div>'+
+    '<div class="scenario headings">'+head.map(x=>'<span>'+x+'</span>').join('')+'</div>'+
+    rows.map(({name,r,cost},i)=>'<button class="scenario" data-row="'+i+'" aria-pressed="'+(selected===i)+'"><b>'+name+'</b><span><i style="width:'+100*r.eaten/c.students+'%"></i><strong>'+r.eaten+'</strong></span><span>'+r.duration+'</span><span>'+fmt(cost)+'</span></button>').join('')+
+    '<p class="labnote">¹ '+t('От прихода первой волны до последнего звонка.','From the first arrival to the last bell.')+' '+(best?t('Цель с минимумом затрат среди вариантов — ','Lowest cost shown meeting target — ')+best.name+'.':t('Ни один вариант не достигает цели.','None of these options reaches the target.'))+'</p>'+
+    '<div class="labcap"><h3>'+name+'</h3><b>'+(more>0?'+':'')+more+t(' к исходному',' vs. baseline')+'</b></div>'+chart(r)+
+    '<div class="lab-insight">'+(min===null?t('Для цели '+c.target+'% одних мест недостаточно. Проверь время и скорость обслуживания.','Seats alone cannot reach '+c.target+'%. Check time and service rates.'):t('Для цели '+c.target+'% нужно минимум '+min+' мест при этих условиях.','At least '+min+' seats are needed for '+c.target+'% under these conditions.'))+
+    '<div>'+t('Не оплатили','Not checked out')+' '+r.unserved+' · '+t('Не сели','Not seated')+' '+r.noSeat+' · '+t('Не доели','Unfinished')+' '+r.unfinished+'</div></div>';
+   out.querySelectorAll('[data-row]').forEach(btn=>btn.onclick=()=>{selected=Number(btn.dataset.row);render();out.querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+ }
+ function calculate(){
+   clearTimeout(timer);
+   const obj=Object.fromEntries(labels.map(k=>[k,form.elements[k].valueAsNumber]));
+   const bad=labels.find(k=>!valid(k,obj[k]));
+   const error=bad?fields[bad].label+' · '+fields[bad].min+'–'+fields[bad].max:obj.waves>obj.students?t('Волн больше, чем учеников.','More waves than students.'):'';
+   get('labError').textContent=error;
+   get('labPrint').disabled=get('labCsv').disabled=!!error;
+   if(error){out.hidden=true;return}
+   out.hidden=false;
+   c=obj;
+   try{localStorage.setItem(storageKey,JSON.stringify(c))}catch{}
+   rows=[];
+   function add(name,change,cost){
+    const config={...c,...change},r=SchoolLab.run(config);
+    rows.push({name,config,r,cost});
+   }
+   add(titleNow,{},0);
+   if(c.tills<20)add(t('+1 касса','+1 staffed till'),{tills:c.tills+1},c.tillCost);
+   const delta=Math.min(1500-c.seats,Math.ceil(c.seats/4));
+   if(delta)add('+'+delta+t(' мест',' seats'),{seats:c.seats+delta},delta*c.seatCost);
+   for(const waves of [1,2,3,4,5]){
+     if(waves===c.waves||waves>c.students)continue;
+     add(t('Волны · ','Waves · ')+waves,{waves},0);
+   }
+   selected=0;render();
+ }
+ function download(){
+   const cols=['students','minutes','seats','eat','tills','rate','kitchen','waves','gap','target','tillCost','seatCost'];
+   const csv=[['scenario',...cols,'cost','total_minutes','finished','percent','avg_wait_minutes','unserved','no_seat','unfinished','peak_kitchen','peak_cash','peak_seats','bottleneck','min_seats_target'],...rows.map(({name,r,config,cost})=>[name.replace(/^\+/,'Add '),...cols.map(k=>config[k]),cost,r.duration,r.eaten,r.percent,r.avgWait,r.unserved,r.noSeat,r.unfinished,r.peak.kitchen,r.peak.cash,r.peak.seats,r.bottleneck,SchoolLab.minSeats(config,c.target)??'unreachable'])];
+   const a=document.createElement('a');a.download='school-lunch.csv';
+   a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv.map(line=>line.map(v=>'"'+v+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ }
+ function print(){
+   const paper=document.getElementById('paper');
+   paper.innerHTML='<h1>School Tycoon · '+title+'</h1><p>'+labels.map(k=>fields[k].label+' '+c[k]).join(' · ')+'</p>'+out.innerHTML+'<p>'+assumptions+' '+costNote+'</p>';
+   window.print();
+ }
+ form.onsubmit=e=>{e.preventDefault();calculate()};
+ form.oninput=()=>{get('labPrint').disabled=get('labCsv').disabled=true;clearTimeout(timer);timer=setTimeout(calculate,140)};
+ get('labReset').onclick=()=>{for(const k of labels)form.elements[k].value=defaults[k];calculate()};
+ get('labCsv').onclick=download;get('labPrint').onclick=print;
+ get('labExit').onclick=()=>root.close();
+ root.onclose=()=>{clearTimeout(timer);document.body.classList.remove('lab-open')};
+ document.body.classList.add('lab-open');calculate();root.showModal();root.scrollTop=0;
+}
+
+</script>
 <script>
 /* School Tycoon • hand-drawn interface sprites */
 const art = (() => {
@@ -346,13 +715,13 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
   const EATING = 300;
   const stations = () => ({ kitchen: 0, cash: 0, seats: 0 });
 
-  function pupil(id, early, wide) {
+  function pupil(id, early, wide, event) {
     const group = Math.floor(id / 20);
     // Spread the classes across the same corridor. Amina is near the middle
     // of her class, not permanently first just because her ID is zero.
     const order = (id + 11) % 20;
     const release = early && group !== 0 ? EARLY : 0;
-    const walk = 20 + group * 2 + (id * 17 + 3) % 9 - (wide ? 8 : 0);
+    const walk = 20 + group * 2 + (id * 17 + 3) % 9 + (wide ? -8 : event === 'rain' ? 15 : 0);
     const depart = release + 11 * order;
     return {
       id, group, order, walk, depart, deadline: release + BREAK, waitSeconds: 0,
@@ -373,7 +742,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
   class LunchSim {
     constructor(choice = 'base', {
       seats = choice === 'tables' ? 48 : 36, guests = 0, stock = SIZE + guests,
-      registers = choice === 'cash' ? 2 : 1, wide = false, dayIndex = 0, tillDelay = 0
+      registers = choice === 'cash' ? 2 : 1, wide = false, dayIndex = 0, tillDelay = 0, event = 'none'
     } = {}) {
       if (!['base', 'tables', 'cash', 'early'].includes(choice)) throw new RangeError('Unknown lunch plan');
       if (![0, 20].includes(guests) || ![seats, stock].every(n => Number.isSafeInteger(n) && n >= 0 && n <= SIZE + guests)) {
@@ -382,13 +751,13 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       this.choice = choice;
       if (registers !== 1 && registers !== 2) throw new RangeError('Expected one or two tills');
       if (!Number.isSafeInteger(tillDelay) || tillDelay < 0) throw new RangeError('Invalid service delay');
-      this.options = { seats, stock, registers, guests, wide, dayIndex, tillDelay };
+      this.options = { seats, stock, registers, guests, wide, dayIndex, tillDelay, event };
       this.orders = [];
       this.duration = BREAK + (choice === 'early' ? EARLY : 0);
       this.time = 0;
       this.tick = 0;
       this.stock = stock;
-      this.students = Array.from({ length: SIZE + guests }, (_, id) => pupil(id, choice === 'early', wide));
+      this.students = Array.from({ length: SIZE + guests }, (_, id) => pupil(id, choice === 'early', wide, event));
       this.chairs = Array(seats).fill(null);
       this.lanes = Array(registers).fill(null);
       this.cook = null;
@@ -540,7 +909,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       if (!this.cook && kitchen.length && this.stock > 0) {
         this.cook = kitchen.shift();
         this.stock--;
-        this._move(this.cook, 'kitchen', 5);
+        this._move(this.cook, 'kitchen', this.options.event === 'delivery' ? 6 : 5);
       }
       for (let i = 0; i < this.lanes.length && cash.length; i++) {
         if (this.lanes[i]) continue;
@@ -576,7 +945,8 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       const { kitchen, cash, seats } = this.lines;
       return {
         choice: this.choice, time: this.time, duration: this.duration, done: this.done,
-        dayIndex: this.options.dayIndex, wide: this.options.wide, hall: this.orders.some(o => o.key === 'hall'),
+        dayIndex: this.options.dayIndex, wide: this.options.wide, event: this.options.event,
+        hall: this.orders.some(o => o.key === 'hall'),
         guests: this.options.guests, guestEaten: this.guestEaten,
         eaten: this.eaten, stock: this.stock, seats: this.chairs.length,
         free: this.chairs.filter(s => !s).length, registers: this.lanes.length,
@@ -640,11 +1010,30 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
   ];
 
   class SchoolDay {
-    constructor({ index = 0, opening = costs.capital, owned = {}, residual = {} } = {}) {
+    // A seed ranks one of the 4! event orders. Unlike random draws, this
+    // calendar is independent of clicks, speed, saves and the other school.
+    static calendar(seed = 0) {
+      if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError('Invalid calendar seed');
+      if (seed === 0) return Array(5).fill('none');
+      const events = ['mentor', 'grant', 'delivery', 'rain'];
+      const calendar = ['none'];
+      let rank = seed % 24;
+      for (const stride of [6, 2, 1, 1]) {
+        calendar.push(events.splice(Math.floor(rank / stride), 1)[0]);
+        rank %= stride;
+      }
+      return calendar;
+    }
+
+    constructor({ index = 0, opening = costs.capital, owned = {}, residual = {}, seed = 0, extensions = 0 } = {}) {
       if (!Number.isInteger(index) || !lastChance[index] || !Number.isSafeInteger(opening) || opening < 0) {
         throw new RangeError('Invalid opening state');
       }
+      if (!Number.isInteger(extensions) || extensions < 0 || extensions > index) throw new RangeError('Invalid extension count');
       this.index = index;
+      this.seed = seed;
+      this.event = SchoolDay.calendar(seed)[index];
+      this.extensions = extensions;
       this.opening = opening;
       this.owned = Object.fromEntries(['till', 'tables', 'room', 'passage'].map(k => [k, !!owned[k]]));
       this.residual = { ...residual };
@@ -662,10 +1051,13 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     get seats() { return 36 + (this.items.tables ? 12 : 0) - (this.index === 2 ? 12 : 0); }
     get stock() { return this.index === 4 ? 140 : 120; }
     get foodCost() { return this.stock * 2; }
+    get grant() { return this.event === 'grant' ? 180 : 0; }
+    get extensionMood() { return this.sim?.orders.some(o => o.key === 'extend') ? 5 * this.extensions : 0; }
+    get extensionEnergy() { return this.sim?.orders.some(o => o.key === 'extend') ? 4 * this.extensions : 0; }
     get fatigue() { return this.residual.t1 || 0; }
     get cash() {
       const spent = keys.reduce((sum, k) => sum + (this.items[k] && !this.owned[k] ? prices[k] : 0), 0);
-      return this.opening + net + costs.food - this.foodCost - spent - this.orders.reduce((sum, o) => sum + orderPrices[o.key], 0)
+      return this.opening + this.grant + net + costs.food - this.foodCost - spent - this.orders.reduce((sum, o) => sum + orderPrices[o.key], 0)
         - (this.corridor ? prices.corridor : 0);
     }
     // The forecast assumes normal protected expenses and no more purchases.
@@ -728,7 +1120,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       const choice = early ? 'early' : registers === 2 ? 'cash' : tables ? 'tables' : 'base';
       this.sim = new Lunch(choice, {
         seats: this.seats, registers, guests: this.stock - 120, stock: this.stock,
-        dayIndex: this.index, wide: this.owned.passage,
+        dayIndex: this.index, wide: this.owned.passage, event: this.event,
         tillDelay: this.items.cashier ? 0 : Math.ceil((this.residual.keeper || 0) / 10)
       });
       this.phase = 'lunch';
@@ -763,8 +1155,10 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
 
     get staff() {
       const roster = [];
+      const extensionLoad = this.extensionEnergy;
       const add = (id, lesson, lunch, fatigue) => roster.push({
-        id, lesson, lunch, energy: Math.max(0, 100 - (this.residual[id] || 0) - Math.round(fatigue))
+        id, lesson, lunch, energy: Math.max(0, 100 - (this.residual[id] || 0) - Math.round(fatigue)
+          - (lesson === 'teach' ? extensionLoad : 0))
       });
       const { early, teacher, cashier, till } = this.items;
       const ordered = key => this.sim?.orders.some(o => o.key === key);
@@ -809,6 +1203,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
 
     view() {
       return {
+        seed: this.seed, event: this.event, extensions: this.extensions, grant: this.grant,
         index: this.index, opening: this.opening, owned: { ...this.owned }, fatigue: this.fatigue,
         seats: this.seats, stock: this.stock, foodCost: this.foodCost,
         phase: this.phase, cash: this.cash, friday: this.friday, items: { ...this.items }, corridor: this.corridor,
@@ -838,13 +1233,19 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       const staff = this.staff;
       const active = staff.filter(person => person.lesson !== 'absent');
       const clubBonus = this.index !== 3 ? 0 : this.items.club ? 6 : -6;
+      const mentorBonus = this.event === 'mentor' && this.items.teacher ? 8 : 0;
+      // The original calendar had no open exhibitions; preserve its reports.
+      const labBonus = this.seed !== 0 && this.method === 'split' ? 8 : 0;
+      const extensionMood = this.extensionMood;
       const moods = result.students.map(s => {
         const mood = 100 - s.waitSeconds / 16 - (s.finished === null ? 32 : 0) -
-          (s.reason === 'late' ? 6 : 0) + clubBonus;
+          (s.reason === 'late' ? 6 : 0) + clubBonus + mentorBonus + labBonus - extensionMood;
         return Math.max(0, Math.min(100, mood));
       });
       return {
         ...result, cash: this.cash, friday: this.friday, lessons: 5, corridor: this.corridor,
+        seed: this.seed, event: this.event, grant: this.grant, mentorBonus, labBonus,
+        extensionMood, extensionEnergy: this.extensionEnergy,
         planned, actual, lost, lateMinutes, learning: Math.round(1000 * actual / planned) / 10,
         wellbeing: Math.round(moods.reduce((sum, value) => sum + value, 0) / moods.length),
         energy: Math.round(active.reduce((sum, s) => sum + s.energy, 0) / active.length), staff
@@ -853,6 +1254,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
 
     save() {
       return {
+        seed: this.seed, extensions: this.extensions,
         index: this.index, opening: this.opening, owned: { ...this.owned },
         residual: { ...this.residual }, atDecision: [...this.atDecision],
         phase: this.phase, items: { ...this.items }, lesson: this.lesson, corridor: this.corridor,
@@ -899,6 +1301,8 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
   const tenth = value => Math.round(value * 10) / 10;
 
   class SchoolWeek {
+    static calendar(seed) { return Day.calendar(seed); }
+
     static next(day) {
       if (!day) return new Day();
       if (day.phase !== 'report' || day.index >= 4) return null;
@@ -913,14 +1317,15 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       }
       return new Day({
         index: day.index + 1, opening: day.cash, residual,
+        seed: day.seed, extensions: day.extensions + Number(day.orders.some(o => o.key === 'extend')),
         owned: { till, tables, room, passage: day.owned.passage || day.corridor }
       });
     }
 
-    static admin() {
+    static admin(seed = 0) {
       const days = [];
       let yesterday = null;
-      for (let day = new Day(); day; day = this.next(day)) {
+      for (let day = new Day({ seed }); day; day = this.next(day)) {
         // This policy looks only at completed days. Buying a till once is
         // distinct from assigning a cashier to operate it each morning.
         if (yesterday?.peak.cash && !day.owned.till) day.toggle('till');
@@ -940,7 +1345,8 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     }
 
     static score(days) {
-      if (!days.length || days.length > 5 || days.some((d, i) => d.phase !== 'report' || d.index !== i)) {
+      if (!days.length || days.length > 5 ||
+          days.some((d, i) => d.phase !== 'report' || d.index !== i || d.seed !== days[0].seed)) {
         throw new RangeError('Expected consecutive completed school days starting on Monday');
       }
       const reports = days.map(day => day.report());
@@ -1274,7 +1680,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     const col=i<8?Math.floor(i%4/2):Math.floor((i-8)%6/2);
     return [x+.91+2.53*col+1.09*(i%2),y+2.5+1.21*row];
   }
-  function room(x,y,id,phase){
+  function room(x,y,id,phase,cutaway){
     const palettes=[aqua,chair,reds,lime,chair,aqua], p=palettes[id];
     const parquet=[
       ['#f6cb89','#ffdb95','#ffdf9e','#f6ce88'],['#f5ce98','#ffdda8','#f2c991'],
@@ -1286,12 +1692,14 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       for(let i=(j%2)*1.46;i<8;i+=3.2)
         path3([[x+i,y+j*.56,0],[x+i,y+j*.56+.55,0]],'#d59a654a',.03);
     }
-    if(y)box(x,y,0,8,.185,2.61,['#fffbec','#fff1cb','#d9ae78']);
-    box(x,y+.12,.02,8,.09,.86,p);
+    if(y)box(x,y,0,8,.185,cutaway?.52:2.61,['#fffbec','#fff1cb','#d9ae78']);
+    box(x,y+.12,.02,8,.09,cutaway?.43:.86,p);
     if(x)box(x,y,.01,.18,6.8,1.23,gray);
     tile(x,y,.72,6.8,.01,'#48294b21');
     tile(x,y,8,.72,.01,'#48294b15');
-    // Chalkboard, notes, wall clock.
+    // Lower the corridor partition when the lunch line reaches it. Keep
+    // advancing the same scenery seed so books and plants don't jump.
+    if(cutaway){c.save();c.globalAlpha=0;}
     blackboard(x,y,id);
     spot(x+6.71,y+.22,2.04,.396,.425,paper,ink,.082);
     path3([[x+6.71,y+.22,2.31],[x+6.71,y+.22,2.04],[x+6.94,y+.22,2.04]],ink,.06);
@@ -1302,6 +1710,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       for(let i=0;i<6;i++)box(x+.43+i*.18,y+.8,j,.135,.23,.29+rnd()*.27,[white,pick(hue),ink]);
     }
     pot(x+7.45,y+.68,0,.9);
+    if(cutaway){c.restore();box(x,y,.52,8,.28,.09,gray);}
     if(phase){
       for(let row=0;row<4;row++)
         for(let col=0;col<(row<2?2:3);col++)lessonDesk(x,y,row,col,p);
@@ -1574,10 +1983,10 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     light.addColorStop(0,color); light.addColorStop(1,'#ffd25d00');
     oval(a,b,r,r,light);
   }
-  function illumination(phase){
+  function illumination(phase,rain){
     const evening=phase==='evening';
     c.save();
-    c.fillStyle=evening?g(-25,-2,24,28,'#ef696c54','#39236ca8'):g(-24,-3,22,27,'#ffcf6c52','#f5814c0b');
+    c.fillStyle=evening?g(-25,-2,24,28,'#f2745450','#39236ca8'):g(-24,-3,22,27,'#ffdb7133','#f5814c03');
     c.fillRect(-160,-120,320,260);
     if(evening){
       for(let i of [3,8,13,18,23]){
@@ -1596,7 +2005,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
         panelY(.15,i+.94,1.16,.09,1.48,paper);
         glow(0,i+.9,1.58,2.72,'#ffd9756b');
       }
-    }else{
+    }else if(!rain){
       // Split ribbons of early sunlight, aligned with the mullions.
       for(let i=.72;i<24.45;i+=2.52){
         for(const j of [i+.07,i+1]){
@@ -1605,9 +2014,70 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
             g(a,b,u,v,'#fff9c357','#ffedaa00'));
         }
       }
-      glow(0,12,0,23,'#ffefa73e');
+      glow(0,12,0,23,'#ffefa721');
     }
     c.restore();
+  }
+  // The bus is parked on the approach road, clear of the entry steps.
+  function schoolBus(){
+    const yellow=['#ffea75','#ffbc25','#e88522'];
+    const glass=['#91e0f5','#589eca','#367fa2'];
+    const x=6.74,y=27.25;
+    c.save(); c.translate(...project(x,y,-.65));
+    base(0,0,7.48,2.52,0,.64);
+    tile(-.07,.29,7.45,2.49,0,'#2a335657');
+    box(0,0,.48,7.46,2.52,.83,yellow,ink,.055);
+    box(0,0,1.28,6.18,2.52,1.24,yellow,ink,.05);
+    // Belt line and window surrounds.
+    panelX(.03,2.54,.76,7.34,.13,ink);
+    panelX(.03,2.54,1.13,6.11,.11,ink);
+    for(let j=0;j<6;j++){
+      const a=.17+j*.98;
+      panelX(a,2.543,1.38,.85,.97,ink);
+      panelX(a+.066,2.55,1.45,.717,.82,glass[1]);
+      panelX(a+.066,2.55,1.51,.717,.19,glass[2]);
+      path3([[a+.14,2.56,1.74],[a+.45,2.56,2.18]],'#cbfaff9e',.083);
+    }
+    panelY(6.19,.12,1.43,2.25,.93,ink);
+    for(let j of [.2,1.29]){
+      panelY(6.2,j,1.49,1,.8,glass[2]);
+      path3([[6.216,j+.14,1.68],[6.216,j+.53,2.2]],glass[0],.09);
+    }
+    box(-.06,-.05,2.48,6.30,2.64,.16,yellow,ink,.047);
+    for(let j of [.18,2.05])box(6.22,j,2.37,.11,.26,.19,reds);
+    box(1.52,.75,2.64,1.23,.92,.079,cream);
+    box(7.36,-.06,.4,.25,2.65,.23,dark);
+    panelY(7.48,.74,.67,1.04,.54,ink);
+    for(let j=0;j<3;j++)panelY(7.5,.82,.74+.16*j,.87,.057,gray[2]);
+    for(let j of [.34,2.17])spot(7.5,j,.94,.192,.174,paper,ink,.04);
+    for(let j of [1.24,6.2]){
+      spot(j,2.57,.5,.53,.56,ink,'#112034',.06);
+      spot(j,2.59,.5,.277,.295,gray[1]);
+      spot(j,2.6,.5,.111,.114,gray[2]);
+    }
+    const [u,b]=project(3.7,2.64,1.03);
+    oval(u,b,.419,.42,roof[1],white,.045);
+    poly([[u-.32,b],[u,b-.17],[u+.32,b],[u,b+.15]],white);
+    c.restore();
+  }
+  const puddles=[[-6,8.27,1.15],[-9.6,6.2,1.73],[4.44,28.05,1.34],
+    [17.42,32.11,1.62],[26.47,28.28,1.45],[33.5,7.19,1.32],[34.14,12.48,.89]];
+  function yard(v){
+    const rain=v.event==='rain';
+    if(rain){
+      for(const [x,y,r] of puddles){
+        spot(x,y,-.64,r,.37*r,'#4d98bf91','#dcfaff99',.042);
+        spot(x+.27,y+.23,-.64,r*.54,.23*r,'#9cd8ea73');
+        const [a,b]=project(x,y,-.64);
+        line([[a-.4*r,b-.09],[a+.12*r,b-.09]],'#f2ffffa3',.062);
+      }
+    }
+    // A gentle outdoor colour wash. Indoor colours and HUD contrast stay intact.
+    const washes=rain?['#4168a15e','#24558b77']:[
+      ['#ffdc6514','#40bbab09'],['#9ce5f01b','#5274cf16'],
+      ['#ffbd661d','#f2e67c08'],['#ffb87b23','#dc883008'],['#fff68124','#f6a9590b']
+    ][v.dayIndex||0];
+    c.fillStyle=g(-24,0,28,26,...washes);c.fillRect(-160,-130,320,260);
   }
   function entrance(wide){
     const w=wide?3.09:1.56;
@@ -1656,15 +2126,16 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     box(x-.045,y,2.2,.09,.1,.32,dark);
     spot(x,y,2.53,.157,.16,'#ff5666');
   }
-  function campus(v){
+  function campus(v,corridors){
     seed=3748;terrain(v.phase);
+    if(v.phase)yard(v);
     for(let j=0;j<26;j++) for(let i=0;i<31;i++){
       if(i<16&&j%10<6) continue;
       const warm=i<16;
       tile(i,j,1.015,1.015,0,(warm?['#f8e2b6','#fff4cf']:['#f3f7ed','#d2e8ea'])[(i+j)%2],'#a7917920');
     }
     outer(0,0,26,true);outer(0,0,31,false);
-    for(let i=0;i<6;i++)room(...lessons[i],i,v.phase);
+    for(let i=0;i<6;i++)room(...lessons[i],i,v.phase,i>=6-2*corridors);
     kitchen(v.phase==='evening');
     if(v.registers!==2)tile(27,11.71,2.06,1.15,.01,'#75aab348','#5389a080',.055);
     dining(v.seats-(v.hall?12:0),v.dayIndex===2);
@@ -1684,11 +2155,12 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       box(x-.05,y,0,.24,d,.32,sky); box(x-.09,y,.31,.31,d,.11,gray);
     }
     if(v.phase)annex(v);
+    if(v.phase==='morning'||v.phase==='evening')schoolBus();
     if(v.phase&&v.dayIndex!=null)entrance(v.wide);
     if(v.dayIndex===4)reception();
     if(v.club)clubDisplay(v.room);
     if(v.phase==='evening')for(let i=0;i<v.registers;i++)till(24+i*3,11.7,false);
-    if(v.phase==='morning'||v.phase==='evening')illumination(v.phase);
+    if(v.phase==='morning'||v.phase==='evening')illumination(v.phase,v.event==='rain');
     if(v.club&&v.phase==='evening'){
       const [x,y]=v.room?[34.51,16.81]:[4.03,3.24];
       glow(x,y,1.24,6.38,'#ffe7a1b8');
@@ -1696,7 +2168,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     }
   }
   const teachers=['#2369ac','#269e89','#d44e4c','#5c954a','#9763b5','#cb7750','#285d83'];
-  function child(id,group,step,seated,tray,back,staff){
+  function child(id,group,step,seated,tray,back,staff,mood){
     const guest=group===6&&!staff;
     const col=staff==='teacher'?teachers[group]:staff?staff==='cook'?white:roof[1]:guest?'#fff4d5':hue[group];
     const hairs=['#50333a','#452938','#e88732','#382731','#59352d','#774536','#36334d','#703c2c'];
@@ -1745,8 +2217,16 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     if(!back){
       oval(.074,-1.317,.411,.395,skin,ink,.041);
       oval(-.302,-1.292,.102,.128,skin);
-      oval(.052,-1.326,.048,.074,ink);oval(.335,-1.341,.046,.069,ink);
-      line([[.174,-1.166],[.219,-1.15],[.26,-1.182]],'#813a29',.034);
+      if(mood==='happy'){
+        for(const x of [.05,.335])line([[x-.065,-1.31],[x,-1.375],[x+.056,-1.32]],ink,.052);
+        line([[.121,-1.187],[.21,-1.123],[.295,-1.196]],'#803d28',.045);
+      }else{
+        oval(.052,-1.326,.048,.074,ink);oval(.335,-1.341,.046,.069,ink);
+        if(mood==='waiting'){
+          line([[-.062,-1.434],[.116,-1.466]],ink,.05);
+          line([[.129,-1.138],[.211,-1.185],[.301,-1.14]],'#803d28',.044);
+        }else line([[.174,-1.166],[.219,-1.15],[.26,-1.182]],'#813a29',.034);
+      }
       oval(.002,-1.205,.071,.038,'#ee725daa');
       oval(.003,-1.698,.426,.239,hair);
       oval(-.21,-1.54,.187,.194,hair);
@@ -1904,6 +2384,106 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
     }
     if(practice)for(let i=0;i<5;i++)spot(31.86+i*1.37,15.97,1.64,.082,.078,Math.cos(t*4+i)>0?'#feffb8':'#3b8ee0');
   }
+  function shower(t){
+    c.save();
+    // Protect the cutaway, including the outer classroom walls and the annex.
+    c.beginPath(); c.rect(-160,-120,320,260);
+    for(const [i,point] of [[0,-3.6],[31.6,10.74],[31.6,15.01],[18.1,21.1],[24.6,24.13],
+      [24.6,25.15],[18.17,27.88],[10.45,24.36],[5.01,26.91],[-26.7,12.51],[-26.7,8.62]].entries()){
+      if(i===0)c.moveTo(...point);else c.lineTo(...point);
+    }
+    c.closePath();c.clip('evenodd');
+    c.beginPath();
+    for(let i=0;i<480;i++){
+      const phase=(t*(.49+.04*(i%5))+i*.75488)%1;
+      const x=91*((i*.61803)%1)-40-7*phase, y=-12+phase*52;
+      c.moveTo(x,y);c.lineTo(x-.128,y+.49+.08*(i%4));
+    }
+    c.lineWidth=.056;c.strokeStyle='#ecfaff97';c.stroke();
+    for(const [i,[x,y,r]] of puddles.entries()){
+      const p=(t*1.46+i*.36)%1;
+      c.globalAlpha=1-p;
+      spot(x,y,-.64,.07+p*r*.64,.035+p*r*.216,'#fff0','#efffffeb',.052);
+    }
+    c.restore();
+  }
+  function sparrow(x,y,t,flip){
+    const f=(t*.36)%1;
+    const hop=Math.max(0,Math.sin(f*PI*5))*Number(f<.2);
+    c.save();c.translate(...project(x,y,-.61)); c.scale(flip?-1:1,1);
+    oval(0,0,.33,.094,shadow);
+    c.translate(0,-.22*hop);
+    for(const dx of [-.06,.075])line([[dx,-.24],[dx,-.04],[dx+.06,-.04]],ink,.046);
+    poly([[-.23,-.22],[-.49,-.48],[-.09,-.34]],'#803e2d',ink,.03);
+    oval(0,-.29,.304,.197,'#fff5c9',ink,.035);
+    oval(-.07,-.35,.218,.128,'#b17045',ink,.024);
+    if(f>.48&&f<.66)c.rotate(.68);
+    oval(.166,-.493,.191,.188,'#bd7952',ink,.035);
+    oval(.237,-.525,.048,.047,ink);
+    poly([[.33,-.52],[.503,-.447],[.325,-.427]],'#ffbe37',ink,.02);
+    c.restore();
+  }
+  function pennants(t){
+    for(const x of [15.28,18.99]){
+      const [a,b]=project(x,26.81,-.46);
+      const k=x<16?-1:1;
+      c.save();c.translate(a,b);c.scale(k,1);
+      oval(0,0,.27,.115,'#35465c');
+      line([[0,-.05],[0,-2.78]],ink,.105);
+      line([[.022,-.09],[.022,-2.7]],white,.039);
+      oval(0,-2.78,.134,.137,'#ffcc43',ink,.038);
+      poly([[.07,-2.68],[1.58,-2.02+.16*Math.sin(t*2.5+k)],[.07,-1.6]],k===1?roof[1]:reds[1],white,.061);
+      poly([[.25,-2.15],[.56,-2.31],[.92,-2.15],[.56,-1.98]],white);
+      c.restore();
+    }
+  }
+  function yardLife(v,t){
+    if(v.dayIndex===0&&v.phase!=='evening')pennants(t);
+    if(v.event==='rain'){shower(t);return;}
+    if(v.phase==='evening'){
+      c.save();
+      for(let i=0;i<21;i++){
+        const x=(i*5.873)%30,y=i%2?31.1:-4.6;
+        const z=.38+.42*Math.sin(t+i*1.45);
+        const a=x+Math.sin(.61*t+i);
+        c.globalAlpha=.5+.44*Math.sin(i*1.87+1.58*t);
+        spot(a,y,z,.166,.167,'#ffdc5b54');spot(a,y,z,.061,.06,'#fff7a0');
+      }
+      c.restore();return;
+    }
+    if(v.dayIndex===2||v.dayIndex===3){
+      c.save();
+      for(let i=0;i<24;i++){
+        const p=(i*.673+t*(.102+i%3*.017))%1;
+        const x=i%2?-7.85+p*3.2:((i*4.46)%23)+1.57*p;
+        const y=i%2?i%19+Math.sin(t+i):32+1.11*Math.sin(t+i);
+        const [u,b]=project(x,y,3.75-4.25*p);
+        c.globalAlpha=Math.sin(p*PI);
+        c.save();c.translate(u,b);c.rotate(Math.sin(2*t+i));
+        oval(0,0,.157,.078,i%3?'#ffbb3b':'#f08039','#8c662d94',.022);
+        c.restore();
+      }
+      c.restore();
+    }
+    if(v.dayIndex!==4){
+      sparrow(19.99,29.72,t,false);
+      sparrow(21.43,29.04,t+1.7,true);
+      sparrow(33.94,10.66,t+1.1,true);
+    }
+  }
+  function reaction([x,y],happy,opacity){
+    c.save();c.translate(...project(x,y,2.72));c.globalAlpha=opacity;
+    oval(0,0,.51,.485,white,ink,.058);
+    poly([[-.11,.42],[.02,.658],[.19,.386]],white);
+    if(happy){
+      oval(-.127,-.066,.166,.172,'#ef4761');oval(.127,-.066,.166,.172,'#ef4761');
+      poly([[-.252,.04],[0,.273],[.252,.04]],'#ef4761');
+    }else{
+      oval(0,0,.287,.288,'#ffe093',ink,.055);
+      line([[0,-.193],[0,0],[.141,.072]],ink,.077);
+    }
+    c.restore();
+  }
   function ambience(v,t){
     c.save();
     if(v.phase!=='evening'){
@@ -1928,7 +2508,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
         }
       }
     }
-    if(v.phase==='morning'){
+    if(v.phase==='morning'&&v.event!=='rain'){
       // Small movement on the edge of the yard, away from the counters.
       for(const [x,y,i] of [[7.9,30.79,0],[21.62,30.86,1],[36.54,3.03,2]]){
         const [u,b]=project(x+1.24*Math.sin(t*.94+i),y+.46*Math.cos(t+i),.38+.46*Math.sin(1.7*t+i));
@@ -1943,7 +2523,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
         spot(.58+3*(i%4)*.26+life,i%25,1.31+life,.044,.053,white);
       }
     }
-    c.restore();
+    yardLife(v,t);c.restore();
   }
   class SchoolScene{
     constructor(canvas){
@@ -1960,15 +2540,15 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       const [a,b]=project(...p);
       return [this.ox+a*this.scale,this.oy+b*this.scale];
     }
-    sprite(st,step,seated,tray,back){
-      const key=[st.id,step,seated,tray,back].join('.');
+    sprite(st,step,seated,tray,back,mood){
+      const key=[st.id,step,seated,tray,back,mood].join('.');
       let s=this.sprites.get(key);
       if(!s){
         const size=44, r=document.createElement('canvas');
         r.width=size*2; r.height=size*3;
         const ctx=c;c=r.getContext('2d');c.lineJoin=c.lineCap='round';
         c.setTransform(size,0,0,size,size,size*2.55);
-        child(st.id,st.group,step,seated,tray,back);
+        child(st.id,st.group,step,seated,tray,back,null,mood);
         c=ctx;this.sprites.set(key,s=r);
       }
       return s;
@@ -1979,20 +2559,26 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       const d=Math.min(2,window.devicePixelRatio||1), top=v.insets?.top||0, bottom=v.insets?.bottom||0;
       this.scale=Math.min(w/61.5,(h-top-bottom)/(v.phase?31.9:31.39));
       this.ox=w*.5-2.5*this.scale;this.oy=top+(h-top-bottom)*.5-(v.phase?11.99:11.53)*this.scale;
-      const key=[w,h,top,bottom,d,v.seats,v.registers,v.phase,v.room,v.hall,v.dayIndex,v.wide,v.club].join(',');
+      const lineLength=v.phase==='lunch'?v.queues?.kitchen:0;
+      const corridors=lineLength>88?2:lineLength>50?1:0;
+      const key=[w,h,top,bottom,d,v.seats,v.registers,v.phase,v.room,v.hall,v.dayIndex,v.wide,v.club,v.event,corridors].join(',');
       const a=this.scale*d;let first=false;
       if(this.lastKey!==key){
         this.lastKey=key;
-        el.width=this.layer.width=Math.round(w*d);el.height=this.layer.height=Math.round(h*d);
+        const px=Math.round(w*d),py=Math.round(h*d);
+        if(el.width!==px||this.layer.width!==px)el.width=this.layer.width=px;
+        if(el.height!==py||this.layer.height!==py)el.height=this.layer.height=py;
         c=this.layer.getContext('2d',{alpha:false});
         c.setTransform(a,0,0,a,this.ox*d,this.oy*d); c.lineJoin=c.lineCap='round';
-        campus(v);first=true;
+        campus(v,corridors);first=true;
       }
       c=el.getContext('2d',{alpha:false});c.resetTransform();c.drawImage(this.layer,0,0);
       c.setTransform(a,0,0,a,this.ox*d,this.oy*d);c.lineJoin=c.lineCap='round';
       const dt=v.time-this.lastTime;this.lastTime=v.time;
       const lesson=v.phase==='lessons',morning=v.phase==='morning',closed=v.phase==='evening';
-      const time=v.phaseTime||0,seconds=morning||closed?v.idle||0:lesson?time/360:(v.time||0)/22.5;
+      const motion=!v.reduced;
+      const time=v.phaseTime||0;
+      const seconds=!motion?0:morning||closed?v.idle||0:lesson?time/360:(v.time||0)/22.5;
       const club=closed&&v.club;
       const practice=lesson&&time>=9900&&time<12600;
       const split=practice&&v.room&&v.teacher&&v.method==='split';
@@ -2003,6 +2589,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
       if(first||closed)this.people.clear();
       this.amina=null;
       const list=[];
+      let heart,clock;
       for(let st of students){
         const guest=st.group===6;
         let p;
@@ -2015,7 +2602,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
         if(!first&&prev&&dt>=0&&dt<6&&!seated)p=interpolate(prev,p,1-Math.exp(-dt*.54));
         this.people.set(st.id,p);
         if(st.id===0)this.amina=[...p,2.31];
-        const walking=!seated&&prev&&(Math.abs(prev[0]-p[0])+Math.abs(prev[1]-p[1])>.01);
+        const walking=motion&&!seated&&prev&&(Math.abs(prev[0]-p[0])+Math.abs(prev[1]-p[1])>.01);
         list.push({st,p,seated,walking});
       }
       for(const {p,seated} of list)if(!seated)shade(...p,.02-clamp(p[1]-26)*.65,.559,.231);
@@ -2027,7 +2614,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
           const shared=v.dayIndex===1&&!v.teacher;
           const covering=lesson&&Math.floor(time/1650)%2===1;
           if(shared&&(i===0&&covering||i===1&&!covering))return;
-          const drift=(lesson?.62:.18)*Math.sin(seconds*1.36+i*4.48);
+          const drift=motion?(lesson?.62:.18)*Math.sin(seconds*1.36+i*4.48):0;
           list.push({p:[x+3.85+drift,y+1.17],teacher:absent?(shared?0:6):i,assistant:morning||rest});
         });
         if(v.teacher&&practice&&v.dayIndex!==1){
@@ -2046,26 +2633,43 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
         const eating=!lesson&&!morning&&st.stage==='eat';
         const turned=(morning&&st.id%4===1)||(rest&&st.id%3!==1);
         const back=eating?st.seat%4>1:!turned&&(seated||st.stage==='return');
-        const step=walking?(Math.sin(v.time*.94+st.id)<0?-1:1):0;
+        const pace=seconds*12.6+st.id;
+        const step=walking?(Math.sin(pace)<0?-1:1):0;
         const s=lesson||morning?.812:seated?.87:1;
-        const r=this.sprite(st,step,seated,tray,back);
-        const bob=lesson||morning||club?.052*Math.cos(seconds*3.46+st.id*1.27):0;
-        c.save();c.translate(u,b-(seated?.46:0)-(walking?.096*Math.abs(Math.cos(v.time*.94+st.id)):0)+bob);
+        const inLine=st.stage==='kitchen'||st.stage==='cash'||st.stage==='wait';
+        const impatient=inLine&&st.slot>12&&(st.id%3===0||st.slot>26);
+        const r=this.sprite(st,step,seated,tray,back,eating?'happy':impatient?'waiting':'');
+        const bob=motion&&(lesson||morning||club||inLine)?.044*Math.cos(seconds*2.87+st.id*1.27):0;
+        c.save();c.translate(u,b-(seated?.46:0)-(walking?.088*Math.abs(Math.cos(pace)):0)+bob);
         const flip=eating?!back:st.id%3===1&&!tray;
         c.scale(flip?-s:s,s);
-        if(lesson||morning||club)c.rotate(.061*Math.sin(seconds*2.4+st.id));
+        if(motion){
+          if(lesson||morning||club)c.rotate(.056*Math.sin(seconds*2.4+st.id));
+          else if(eating)c.rotate(.073*Math.max(0,Math.cos(3.14*seconds+st.id)));
+          else if(impatient)c.rotate(.083*Math.sin(2.15*seconds+st.id));
+        }
         c.drawImage(r,-1,-2.55,2,3);
         const cycle=seconds+st.group*.67;
-        if(lesson&&!rest&&st.group!==6&&cycle%2.77<1.77&&st.order===(Math.floor(cycle/2.77)*7+3*st.group)%20)raisedHand(st,seconds);
+        if(motion&&lesson&&!rest&&st.group!==6&&cycle%2.77<1.77&&st.order===(Math.floor(cycle/2.77)*7+3*st.group)%20)raisedHand(st,seconds);
         c.restore();
         if(eating){
           const a=y+(back?-.67:.67);
           tile(x-.38,a-.27,.76,.54,.994,'#83c1e1');
           spot(x,a,1.02,.312,.145,white,'#728694');
-          spot(x,a,1.055,.188,.086,'#f18a34');
+          const amount=1-.77*clamp(st.progress||0);
+          spot(x,a,1.055,.188*amount,.086*amount,'#f18a34');
+        }
+        if(motion&&v.phase==='lunch'&&st.id!==0){
+          if(!heart&&st.stage==='return'&&st.id%7===1&&st.progress<.73)
+            heart=[p,Math.sin(st.progress/.73*PI)];
+          const beat=(seconds+.137*st.id)%5.7;
+          if(!clock&&impatient&&st.id%9===0&&beat<1.47)
+            clock=[p,Math.sin(beat/1.47*PI)];
         }
       }
-      if(lesson&&!rest)lessonEffects(seconds,split);
+      if(heart)reaction(heart[0],true,heart[1]);
+      if(clock)reaction(clock[0],false,clock[1]);
+      if(motion&&lesson&&!rest)lessonEffects(seconds,split);
       if(v.phase)ambience(v,seconds);
     }
   }
@@ -2077,7 +2681,7 @@ return (name)=>'<svg class="icon '+name+'" aria-hidden="true" viewBox="0 0 48 48
 // School-day interface. The SchoolDay model owns all money, assignments and outcomes.
 function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,dismiss,
                          refresh,training,paused,speed,storage,chooseSpeed}) {
- let day=new SchoolDay(),lastLesson=0,history=[],admin;
+ let day=new SchoolDay({seed:2026}),lastLesson=0,history=[],admin;
  const days=()=>t(['Понедельник','Вторник','Среда','Четверг','Пятница'],['Monday','Tuesday','Wednesday','Thursday','Friday']);
  const titleDay=()=>days()[day.index];
  const events=()=>t(['Первая перемена','Учитель заболел','Ремонт столовой','Кружок роботов','Открытые двери'],['Lunch rush','Teacher out sick','Cafeteria repairs','Robotics club','Open house']);
@@ -2099,7 +2703,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
      history=(storage.history||[]).map(s=>SchoolDay.restore(s));
      if(history.length!==day.index)throw Error('History mismatch');
      lastLesson=Math.min(end,Math.max(0,Number(storage.lastLesson)||0));
-   }catch{ history=[];day=new SchoolDay() }
+   }catch{ history=[];day=new SchoolDay({seed:2026}) }
  }
  const save=()=>({state:day.save(),history:history.map(d=>d.save()),lastLesson});
  const get=()=>day.view();
@@ -2137,7 +2741,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
   return {
    club:eventText(),till:t('Нужен кассир. Можно поручить вторую кассу завхозу во время обеда за счёт его отдыха.','Needs a cashier. The caretaker can cover the till at lunch by giving up a break.'),
    tables:t('Ещё 12 мест до конца недели. Скорость кассы останется прежней.','Add 12 seats for the rest of the week. Checkout speed stays the same.'),
-   room:t('10 комплектов для робототехники. Для двух групп нужен второй педагог. Свободного зала для обеда не останется.','10 robotics kits. Splitting the class requires a second teacher. The spare lunch hall will no longer be available.'),
+   room:t('10 комплектов для робототехники. Для двух групп нужен второй педагог. Свободного зала для обеда не останется.','10 robotics kits. Splitting the class requires a second teacher. The spare lunch hall will no longer be available.')+(day.seed?t(' Выставка двух групп даёт +8 к настроению.',' A split-class showcase adds 8 wellbeing points.'):''),
    cashier:t('Одна смена. Откроет вторую кассу с начала обеда, если куплено оборудование.','One shift. Opens the second till from the start of lunch if it is installed.'),
    teacher:day.index===1?eventText():t('Одна смена. Поможет на практике или возьмёт половину 6А в лабораторию.','One shift. Can assist in class or take half of 6A to the lab.'),
    early:t('6А обедает с 11:55 до 12:10. Каждый из 20 учеников пропустит 5 минут робототехники. Остальные обедают с 12:00 до 12:15.','6A eats from 11:55 to 12:10. Each of the 20 students misses 5 minutes of robotics. Everyone else eats from 12:00 to 12:15.')
@@ -2146,7 +2750,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
  function scene(){
    const v=get(),p=phase(),a=v.items,sim=p==='lunch'?v.sim:null;
    const assigned=a.till&&(a.cashier||flag(v,'till'));
-   return {...sim,dayIndex:day.index,wide:day.owned.passage,club:a.club,phase:p==='report'?'evening':p==='last'?'lessons':p,
+   return {...sim,event:day.event,dayIndex:day.index,wide:day.owned.passage,club:a.club,phase:p==='report'?'evening':p==='last'?'lessons':p,
      phaseTime:p==='lessons'?v.lesson.time:p==='last'?13500+lastLesson:sim?.time||0,
      seats:sim?.seats||day.seats,registers:1+Number(a.till),staffedRegisters:1+Number(!!assigned),
      room:a.room,teacher:a.teacher,method:p==='lessons'?v.lesson.method:null,hall:p==='lunch'&&flag(v,'hall')};
@@ -2253,11 +2857,21 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
  function goal(){
    return t('Для победы набери больше баллов, чем администрация, сохрани бюджет и доведи долю завершённых обедов до 80% в каждом классе за неделю.','Win by beating the administration’s score, staying within budget and finishing at least 80% of lunches in every class over the week.');
  }
+ function extraEvent(){
+   const line={
+     none:'',
+     rain:day.owned.passage?t('Ливень. Широкий проход защищает от задержки.','Heavy rain. The wider passage avoids the delay.'):t('Ливень. Обход добавляет 15 секунд в каждую сторону.','Heavy rain adds 15 seconds each way.'),
+     grant:t('Школа получила грант. В бюджете уже есть дополнительные 180.','A grant added 180 to today’s budget.'),
+     delivery:t('Поставка задержалась. Кухня выдаёт 10 порций в минуту вместо 12.','A late delivery cuts kitchen service from 12 to 10 meals per minute.'),
+     mentor:t('Визит наставника. Наём педагога даст +8 к настроению.','A visiting mentor adds 8 wellbeing points if you hire a teacher.')
+   }[day.event];
+   return line?'<div class="lab-insight">'+line+'</div>':'';
+ }
  function briefing(inClass=false){
    const v=get();
    const options=[[],['teacher'],['tables','till','cashier'],['club','teacher'],['cashier','till','tables']][day.index];
    popup(titleDay()+' · '+events()[day.index],
-    '<p>'+eventText()+'</p>'+def(t('Остаток','Cash'),money(day.cash))+def(t('Мест','Seats'),day.seats)+
+    '<p>'+eventText()+'</p>'+extraEvent()+def(t('Остаток','Cash'),money(day.cash))+def(t('Мест','Seats'),day.seats)+
     def(t('Усталость Данияра утром','Daniyar’s morning fatigue'),day.fatigue+'%')+
     options.map(k=>'<div class="offer"><b>'+names()[k]+'</b>'+actBtn('buy-'+k,v.items[k]?'✓':icon('coin')+price(k),'btn minor',v.items[k]||!day.canToggle(k))+'</div>').join('')+
     (inClass?'<p class="note">'+t('На практике 6А учителя выберут лучший доступный вариант. Во вторник нанятый педагог нужен для 6Б.','Teachers use the best available setup for robotics. On Tuesday a hired teacher covers 6B.')+'</p>':'')+
@@ -2280,11 +2894,11 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
    const count=played.length,final=count===5;
    let html='';
    if(count){
-     admin??=SchoolWeek.admin();
+     admin??=SchoolWeek.admin(day.seed);
      const x=SchoolWeek.score(played),y=SchoolWeek.score(admin.slice(0,count));
      const won=x.eligible&&x.total>y.total;
      const worst=x.groups.indexOf(Math.min(...x.groups));
-     html+='<div class="duel"><b>'+t('Вы','You')+' '+x.total+'</b><b>'+t('Школа','Admin')+' '+y.total+'</b></div>'+
+     html+='<div class="duel '+(final&&won?'victory':'')+'"><b>'+t('Вы','You')+' '+x.total+'</b><b>'+t('Школа','Admin')+' '+y.total+'</b></div>'+
        '<p>'+ (final?(won?t('Победа! Все классы преодолели порог.','You win! Every class met the target.'):t('Неделя завершена. ','Week complete. ')+(x.total<=y.total?t('Для победы нужно больше баллов. ','You need a higher score. '):'')+(x.groups[worst]<80?group(worst)+t(' ниже порога в 80%.',' fell below 80%.') :'')):goal())+'</p>'+
        pair(t('Учёба','Learning')+' · 35%',x.learning,y.learning)+pair(t('Питание','Meals')+' · 30%',x.food,y.food)+
        pair(t('Настроение','Wellbeing')+' · 20%',x.wellbeing,y.wellbeing)+pair(t('Силы','Energy')+' · 15%',x.energy,y.energy)+
@@ -2304,7 +2918,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
    const v=get(),a=v.items;
    const entries=Object.keys(a).filter(k=>a[k]&&!day.owned[k]&&price(k));
    popup(titleDay()+' · '+t('Бюджет','Budget'),
-    def(t('На начало дня','Opening funds'),money(day.opening))+def(t('Финансирование','Funding'),'+1 200')+
+    def(t('На начало дня','Opening funds'),money(day.opening))+def(t('Финансирование','Funding'),'+1 200')+(day.grant?def(t('Грант','Grant'),'+'+day.grant):'')+
     def(t('Зарплаты · 9 человек','Payroll · 9 staff'),'−650')+def(t('Содержание школы','Maintenance'),'−150')+
     def(t('Еда · ','Meals · ')+day.stock+' × 2','−'+day.foodCost)+
     entries.map(k=>def(names()[k],'−'+money(price(k)))).join('')+
@@ -2390,7 +3004,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
    const info={
     till:v.items.cashier&&v.items.till?t('Касса уже работает.','Already staffed.'):!v.items.till?t('Сначала нужно было купить кассу.','A second till was required this morning.'):t('Завхоз займёт кассу до звонка. Его запас сил снизится на 25 пунктов.','Caretaker runs the till until the bell. Costs 25 energy.'),
     hall:v.items.room?t('Комната занята лабораторией.','The lab occupies the room.'):t('Ещё 12 мест до звонка. Уборка стоит 80. Остаток ','12 extra seats until the bell. Cleaning costs 80. Balance ')+money(v.cash-80)+'.',
-    extend:t('Ещё 3 минуты на обед. Каждый ученик потеряет 3 минуты следующего урока.','Add 3 minutes to lunch. Every student loses 3 minutes of the next lesson.')
+    extend:t('Ещё 3 минуты на обед. Каждый ученик потеряет 3 минуты следующего урока.','Add 3 minutes to lunch. Every student loses 3 minutes of the next lesson.')+(day.extensions?t(' Повторное продление. Настроение −'+day.extensions*5+', силы преподавателей −'+day.extensions*4+'.',' Repeated extension. Wellbeing −'+day.extensions*5+', teaching staff energy −'+day.extensions*4+'.'):t(' Повторение в другие дни снизит настроение и силы учителей.',' Repeating this on later days costs wellbeing and teacher energy.'))
    };
    popup(t('Приказы · осталось ','Orders left · ')+v.remaining,['till','hall','extend'].map(k=>
     '<div class="offer"><div><b>'+names()[k]+'</b><p>'+info[k]+'</p></div>'+
@@ -2412,6 +3026,9 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
     (r.guestCount?def(t('Поели гости','Visitors fed'),r.guests+' / 20'):'')+
     def(t('Практика 6А','6A robotics')+' · '+names()[get().lesson.method],'−'+lost.practice)+
     def(t('Ранний обед','Early lunch'),'−'+lost.early)+def(t('Продление обеда','Longer lunch'),'−'+lost.extend)+def(t('Опоздания','Late returns'),'−'+lost.late)+
+    (r.extensionMood?def(t('Повторные продления · настроение / силы','Repeat extensions · mood / energy'),'−'+r.extensionMood+' / −'+r.extensionEnergy):'')+
+    (r.labBonus?def(t('Выставка проектов · настроение','Lab showcase · wellbeing'),'+'+r.labBonus):'')+
+    (r.mentorBonus?def(t('Наставник · настроение','Mentor · wellbeing'),'+'+r.mentorBonus):'')+
     '<p>'+takeaway+'</p>'+def(t('Не прошли кассу','Missed checkout'),r.unserved)+def(t('Оплатили, но не доели','Paid but didn’t finish'),r.unfinished)+def(t('Поели, но опоздали','Finished but late'),r.late)+
     next(actBtn('budget',t('Бюджет','Budget')),actBtn('roster',t('Персонал','Staff')),actBtn('pupils-0',t('Все ученики','All students'),'btn minor'))+
     next(actBtn('board',t('Графики','Charts'),'btn minor'),actBtn('trial',t('Что, если…','What if…'),'btn minor'),day.index<4&&!day.owned.passage?actBtn('tomorrow',r.corridor?t('Ремонт ✓','Renovation ✓'):t('Ремонт','Renovate')):'',advanceButton()),true);
@@ -2490,9 +3107,13 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
      }
    }
  }
+ function restart(seed){
+   history=[];admin=null;day=new SchoolDay({seed});lastLesson=0;refresh(true,true);
+ }
  function reset(){
    popup(t('Сыграть заново?','Restart week?'),'<p>'+t('Начнётся новая неделя. Прогресс будет сброшен. Снова доступны 2 160 и базовая команда.','This resets your entire week. Start with 2,160 and the original staff.')+'</p>'+
-    next(actBtn('back',t('Отмена','Cancel')),actBtn('fresh',t('Начать заново','Restart'),'btn primary')));
+    '<p class="note">'+t('Сохрани порядок событий или попробуй один из 24 вариантов. Для обеих школ условия совпадут.','Replay the same events or try a different one of 24 calendars. Both schools face the same events.')+'</p>'+
+    next(actBtn('back',t('Отмена','Cancel')),actBtn('fresh',t('Те же события','Same events'),'btn minor'),actBtn('shuffle',t('Другие события','New events'),'btn primary')));
  }
  function menu(){
    popup(t('Настройки','Settings'),
@@ -2517,7 +3138,8 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
     keep:()=>{day.planCorridor(false);refresh(true);report()},
     invest:()=>{if(day.planCorridor(true)){refresh(true);report()}},
     ring:()=>{day.startLessons();refresh(false,true)},
-    fresh:()=>{history=[];day=new SchoolDay();lastLesson=0;refresh(true,true)},
+    fresh:()=>restart(day.seed),
+    shuffle:()=>restart(1+(day.seed+Math.floor(Math.random()*23))%24),
     pin:()=>key==='room'?shop('build'):key==='kitchen'?shop('build'):schedule(+key.slice(-1)),
     class:()=>schedule(+key),pupils:()=>pupils(+key),pupil:()=>pupil(+key),
     buy:()=>buy(key),
@@ -2544,7 +3166,9 @@ const modal=$('modal'),canvas=$('world'),scene=new SchoolScene(canvas);
 const key='school-tycoon.v1';
 let saved={};
 try { saved=JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-let en=saved.en??(new URLSearchParams(location.search).get('lang')==='en'), muted=saved.muted===true, speed=[1,2,4].includes(saved.speed)?saved.speed:1;
+const params=new URLSearchParams(location.search);
+const lab=$('lab');
+let en=saved.en??(params.has('lang')?params.get('lang')==='en':location.protocol!=='file:'), muted=saved.muted===true, speed=[1,2,4].includes(saved.speed)?saved.speed:1;
 const actions=['cash','tables','early'];
 const choiceLabels=()=>({base:t('Без изменений','Original'),cash:t('Вторая касса','Second till'),tables:t('Ещё столы','More tables'),early:t('Ранний обед','Early lunch')});
 const cost={base:0,cash:700,tables:350,early:0};
@@ -2578,7 +3202,7 @@ function cue(ring=false){
   osc.connect(g).connect(audio.destination);osc.start(now);osc.stop(now+len);
  }
 }
-function running(){return (mode==='watch'||isDay())&&!paused&&!dragSeek&&!modal.open&&!document.hidden}
+function running(){return (mode==='watch'||isDay())&&!paused&&!dragSeek&&!modal.open&&!lab.open&&!document.hidden}
 function sound(){if(running()&&!muted&&(!isDay()||director.phase()==='lunch'))hall.play().catch(()=>{});else hall.pause()}
 function save(){
  try {localStorage.setItem(key,JSON.stringify({choice,mode,time:sim?.time,speed,en,muted,monday:director?.save()}))} catch {}
@@ -2590,6 +3214,7 @@ const round=(action,symbol,label)=>button(action,icon(symbol),'round',label);
 const row=(label,value)=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>';
 const metric=(sprite,id,label)=>'<div class="row" id="r-'+id+'">'+icon(sprite)+label+'<b id="'+id+'"></b></div>';
 function top(){
+ $('labEntry').innerHTML=icon('tray')+t('Моя настоящая школа','My real school');
  document.documentElement.lang=en?'en':'ru';
  canvas.setAttribute('aria-label',t('Школа в разрезе. Перетащите для перемещения.','School floor plan. Drag to move.'));
  $('header').innerHTML='<div class="pill">'+icon('calendar')+t('Понедельник','Monday')+'</div><div class="pill">'+icon('clock')+'<b id="clock"></b></div><div class="pill">'+icon('coin')+'<b>'+money(2000-cost[choice])+'</b></div>';
@@ -2682,7 +3307,8 @@ function render(){
  const top=$(compact?'info':'header').getBoundingClientRect().bottom;
  view=isDay()?director.scene():sim.view();
  view.insets={top,bottom:compact?rem*(h<=730?18:22):Math.max(h-$('bottom').getBoundingClientRect().top-rem,rem*9.1)};
- if(view.phase==='morning')view.idle=idleFrame/1000;
+ view.reduced=reduced;
+ if(view.phase==='morning'||view.phase==='evening')view.idle=idleFrame/1000;
  scene.draw(view);
  if(!isDay()||director.phase()==='lunch')syncHud(view);
  if(isDay())director.sync();
@@ -2722,7 +3348,7 @@ function tick(now){
     }else{sim.advance(n);if(sim.done)finish()}
   }
  }
- if(isDay() && director.phase()==='morning' && !modal.open && !document.hidden && !reduced && now-idleFrame>90){dirty=true;idleFrame=now}
+ if(isDay() && ['morning','report'].includes(director.phase()) && !lab.open && !modal.open && !document.hidden && !reduced && now-idleFrame>90){dirty=true;idleFrame=now}
  if(dirty)render();
  requestAnimationFrame(tick);
 }
@@ -2761,7 +3387,7 @@ function station(id){
  const v=view;
  const options={
   cash:[t('Касса','Checkout'),(v.staffedRegisters??v.registers)*6,t('После оплаты ученик ищет свободный стул.','Students look for a free seat after paying.')],
-  kitchen:[t('Раздача','Serving counter'),12,t('Повар выдаёт одну порцию каждые 5 секунд. Осталось порций','The cook serves a meal every 5 seconds. Portions left')+' — '+v.stock+'.'],
+  kitchen:[t('Раздача','Serving counter'),v.event==='delivery'?10:12,(v.event==='delivery'?t('Поставка задержалась. Осталось порций','Late delivery. Portions left'):t('Повар выдаёт одну порцию каждые 5 секунд. Осталось порций','The cook serves a meal every 5 seconds. Portions left'))+' — '+v.stock+'.'],
   seats:[t('Обеденный зал','Dining hall'),null,t('Стул закрепляется за учеником, пока тот идёт к столу и ест. Обед занимает 5 минут.','Seats are reserved while students walk to them and eat. Eating takes 5 minutes.')]
  };
  const [label,rate,description]=options[id],r=sim.report();
@@ -2817,6 +3443,9 @@ function play(){
  else{paused=!paused;bottom();last=0;sound();save()}
 }
 function act(action){
+ if(action==='lab'){
+   openSchoolLab(lab,t,icon);sound();return;
+ }
  if(action==='monday'){refreshDay(true);director.restoreWindow();return}
  if(isDay()&&action.startsWith('d-'))return director.act(action.slice(2));
  if(isDay()&&action==='amina')return director.act('pupil-0');
@@ -2862,6 +3491,7 @@ modal.addEventListener('click',e=>{
  const r=modal.getBoundingClientRect();
  if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dismiss();
 });
+lab.addEventListener('close',()=>{last=0;sound()});
 let dragSeek=false;
 document.addEventListener('input',e=>{
  if(e.target.id!=='seek')return;
@@ -2887,7 +3517,7 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',()=>drag=null);
 document.addEventListener('keydown',e=>{
- if(modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(lab.open||modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.code==='Space' && e.target.tagName==='BUTTON' && e.target.matches(':focus-visible') && e.target.closest('#tools,#markers,#message'))return;
  if(e.code==='Space'){e.preventDefault();if(!e.repeat){cue();play()}}
  else if(e.key==='Escape'){if(zoom>1)setZoom(1);else settings()}
@@ -2911,6 +3541,7 @@ if(['watch','report'].includes(saved.mode)&&['base',...actions].includes(saved.c
  init(saved.choice,saved.time,saved.mode,true);if(saved.mode==='report')report();
 }else if(saved.mode==='choose'&&saved.monday)init();
 else{refreshDay(true);director.restoreWindow()}
+if(params.get('mode')==='school')act('lab');
 requestAnimationFrame(tick);
 })();
 

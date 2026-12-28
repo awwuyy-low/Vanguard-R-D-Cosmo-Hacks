@@ -27,3 +27,27 @@ Friday visitors compete for trays and seats but are excluded from the 120-studen
 Starting Monday with extra tables and a second till, then hiring a cashier and releasing 6A early each day, produces a winning week in the [campaign check](../tests/campaign.cjs). The same students can do better or worse under a different timetable. Tests independently check staff conflicts, blocked seating, speed, replay, Friday guests and class-level fairness.
 
 The educational question remains open. See the [pilot protocol](classroom.md) for a way to measure it.
+
+## Calendar and balance in version 0.4
+
+The default calendar uses seed 2026. Monday introduces the school. Tuesday adds a grant of 180, Wednesday rain adds 15 seconds to the trip each way unless the corridor was widened, Thursday a mentor gives a wellbeing bonus of 8 with a hired teacher, and Friday a delivery delay lowers kitchen capacity to ten meals per minute. New events permute those four modifiers. Legacy saves retain their original calendar.
+
+Each three-minute extension costs 360 student-minutes. In addition, each earlier extension in that week costs another five wellbeing points and four energy points per teaching staff member on the day you extend again. A split-class showcase boosts wellbeing by eight in the new calendars.
+
+## Planning model
+
+[lab.js](../lab.js) models 1–3,000 students using aggregate settings. It shares no campaign finances or student histories. Equal-sized waves each receive their own full lunch break, and the first waves take any remainder. They arrive together within each wave. Students queue in order for food, a staffed till and a seat. The bell releases remaining students. A meal completed exactly at the bell counts.
+
+The planner assumes enough stock and no walking. In the campaign, walking time and staggered departures affect results. The planner estimates a limiting stage by testing the effect of relaxing one capacity at a time. Queue labels give peak counts while the chart samples whole minutes. A low sample can therefore miss a brief peak.
+
+The minimum seat estimate searches up to 1,500 seats with other inputs fixed. The goal is tested using the unrounded completion share. Costs represent the extra purchases shown and can be edited. A wave change has zero equipment cost in the comparison, but consumes timetable flexibility. The least-cost label only compares the displayed alternatives. It cannot establish a real school’s operating budget.
+
+| Example with 450 students | Finished | Total time in minutes |
+| --- | ---: | ---: |
+| One arrival wave | 194 | 20 |
+| One additional staffed till | 200 | 20 |
+| Twenty-five extra seats | 206 | 20 |
+| Four waves, five minutes apart | 392 | 35 |
+| Five waves, five minutes apart | 450 | 40 |
+
+These are synthetic examples. Measure arrival patterns and actual service times before using a comparison for a real decision.

@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Middle/High School
+School Tycoon  •  Vanguard R&D  /  Cosmo Hacks 2026
+
+00:00:05.000 --> 00:00:11.000
+The problem
+Amina has 15 minutes to get lunch with 119 classmates. Where should the school spend its money?
+
+00:00:11.000 --> 00:00:20.000
+Follow the line
+Each student walks to the counter, pays, finds a seat and needs five minutes to eat.
+
+00:00:20.000 --> 00:00:26.000
+Baseline
+Only 55 students finish. Watch what happens when we buy 12 more seats.
+
+00:00:26.000 --> 00:00:32.000
+More seats
+Still 55. Nobody was waiting for a chair. One cashier can only serve six students a minute.
+
+00:00:32.000 --> 00:00:39.000
+Two cashiers
+A second cashier doubles checkout capacity. Now the tables fill up.
+
+00:00:39.000 --> 00:00:45.000
+New bottleneck
+72 students finish, but up to 48 wait for seats. A single change shifts the queue.
+
+00:00:45.000 --> 00:00:52.000
+My real school
+Enter student numbers, seats and service rates. With 450 arrivals at once, only 194 finish in this example.
+
+00:00:52.000 --> 00:00:59.000
+Four waves
+Each group still gets 20 minutes. Staggering arrivals raises the estimate to 392 but takes 35 minutes overall.
+
+00:00:59.000 --> 00:01:05.000
+Five waves
+All 450 finish in a 40-minute window. This model assumes simultaneous arrivals per wave and no walking time.
+
+00:01:05.000 --> 00:01:10.000
+School council
+Export a CSV or print the comparison to discuss the timetable with teachers. No names are needed.
+
+00:01:10.000 --> 00:01:15.000
+Your week
+Manage six classes, a limited budget and a team of teachers. Beat a virtual principal.
+
+00:01:15.000 --> 00:01:20.000
+Budget
+Funding arrives each morning. Salaries, meals and upkeep come out first.
+
+00:01:20.000 --> 00:01:26.000
+The strategy
+Buy tables and a till, hire a cashier daily, and release 6A five minutes early.
+
+00:01:26.000 --> 00:01:32.000
+Inside class
+Canvas draws the school. JavaScript moves each student through a queue one simulated second at a time.
+
+00:01:32.000 --> 00:01:38.000
+The trade-off
+Ten robotics kits for twenty students. Going to lunch early also costs precious practice time.
+
+00:01:38.000 --> 00:01:48.000
+Lunch Rush
+With two tills and 48 seats, watch the student count rise. Each chair is reserved for one student.
+
+00:01:48.000 --> 00:01:54.000
+What if?
+Replay with one change. The same students keep their walking speeds. Your saved day stays intact.
+
+00:01:54.000 --> 00:01:59.000
+Tuesday
+An absent teacher puts pressure on the staff. Fatigue can carry into tomorrow.
+
+00:01:59.000 --> 00:02:07.000
+Wednesday
+Rain slows the walk and repairs close 12 seats. Our unchanged plan now feeds 91 students instead of 114.
+
+00:02:07.000 --> 00:02:12.000
+Thursday
+A robotics club can lift student mood, but it takes money and an extra hour of teaching.
+
+00:02:12.000 --> 00:02:20.000
+Friday
+A late delivery slows the kitchen. Twenty guests compete for seats. Only students count toward the meal score.
+
+00:02:20.000 --> 00:02:28.000
+The result
+Both schools face the same events. We win 88.4 to 77.8 and clear 80% in every class.
+
+00:02:28.000 --> 00:02:34.000
+Your turn
+Could you do better without shortening lessons? Try one of 24 calendars, online or offline.
