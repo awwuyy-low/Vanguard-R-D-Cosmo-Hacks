@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>School Tycoon · Classroom pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ee;color:#1b324c;font:16px/1.4 system-ui,sans-serif}
+main{max-width:920px;padding:1.3rem;margin:auto}header,.buttons{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+header{font-weight:850}h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.04em;margin:.8rem 0 .4rem}
+section{background:white;border:2px solid #192f4b;border-radius:1rem;overflow:hidden;box-shadow:0 3px #192f4b;margin:1.4rem 0}
+table{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+th{color:#fff;background:#192f4b;padding:.75rem .3rem;font-size:.91rem}
+td{padding:.42rem .28rem}tr:nth-child(even){background:#f1f6fc}
+button,select,input{font:inherit;border:2px solid #b3c4d8;background:white;border-radius:.6rem;color:inherit;padding:.35rem .45rem}
+button{font-weight:700;cursor:pointer;border-color:#192f4b;padding:.5rem .85rem}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3579ef}
+input{width:4rem;text-align:center}input:invalid{background:#ffdbce}#download{background:#ffcc3e}
+p{margin:.6rem 0}#notice{font-weight:700;color:#784514}#scores td:last-child{font-weight:700}
+small{color:#425974}select{max-width:100%}
+@media(max-width:540px){main{padding:.8rem}body{font-size:14px}th{font-size:.76rem}input{width:3.2rem}td{padding:.35rem .12rem}}
+@media print{button,#entries,small{display:none}section{box-shadow:none}th{color:#192f4b}}
+</style>
+<main>
+<header><span>School Tycoon · Lunch Rush</span><button id="lang">Русский</button></header>
+<h1></h1>
+<p id="intro"></p>
+<section><table id="scores"><thead></thead><tbody aria-live="polite"></tbody></table></section>
+<p id="notice"></p>
+<div class="buttons"><button id="download"></button><button id="clear"></button></div>
+<section id="entries"><table><thead></thead><tbody></tbody></table></section>
+<small></small>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let ru=false;
+const t=(en,r)=>ru?r:en;
+const rows=Array.from({length:20},(_,i)=>{
+ const tr=document.createElement('tr');
+ tr.innerHTML='<td>'+(i+1)+'</td><td><select><option>A → B</option><option>B → A</option></select></td><td><input type="number" min="0" max="6" step="1" autocomplete="off"></td><td><input type="number" min="0" max="6" step="1" autocomplete="off"></td><td>—</td>';
+ $('entries').querySelector('tbody').append(tr);
+ const order=tr.querySelector('select');order.selectedIndex=i%2;
+ return {tr,order,inputs:[...tr.querySelectorAll('input')]};
+});
+function median(list){
+ const a=list.slice().sort((x,y)=>x-y);
+ return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:'—';
+}
+const cells=(values,tag='td')=>'<tr>'+values.map(v=>'<'+tag+'>'+v+'</'+tag+'>').join('')+'</tr>';
+function recalc(){
+ const complete=[];let skipped=0;
+ for(const {tr,order,inputs} of rows){
+  const [a,b]=inputs.map(x=>x.valueAsNumber);
+  const good=inputs.every(x=>Number.isInteger(x.valueAsNumber)&&x.validity.valid);
+  tr.lastElementChild.textContent=good?(b>a?'+':'')+(b-a):'—';
+  if(good)complete.push([a,b,b-a,order.selectedIndex]);
+  else if(inputs.some(x=>x.value!==''||x.validity.badInput))skipped++;
+ }
+ const groups=[complete,...[0,1].map(n=>complete.filter(row=>row[3]===n))];
+ const data=groups.map((g,i)=>[[t('All','Все'),'A → B','B → A'][i],g.length,...[0,1,2].map(n=>median(g.map(row=>row[n]))),g.length?g.filter(row=>row[2]>0).length+'/'+g.length:'—']);
+ $('scores').querySelector('tbody').innerHTML=data.map(row=>cells(row)).join('');
+ $('notice').textContent=t('Medians use complete pairs. Incomplete or invalid rows excluded: ','Медианы по полным парам. Пропущено неполных или неверных строк: ')+skipped;
+ $('download').disabled=!complete.length;
+ return data;
+}
+function render(){
+ document.documentElement.lang=ru?'ru':'en';
+ $('lang').textContent=t('Русский','English');
+ document.querySelector('h1').textContent=t('Did the scores change?','Как изменились результаты?');
+ $('intro').textContent=t('Enter whole scores from 0 to 6, one pair per participant. No names. The page sends nothing and clears entries on reload.','Вводите целые баллы от 0 до 6. Одна строка на участника, без имён. Страница ничего не отправляет. После перезагрузки данные удаляются.');
+ $('scores').querySelector('thead').innerHTML=cells(t(['Group','Pairs','Before','After','Change','Improved'],['Группа','Пар','До','После','Сдвиг','Рост']),'th');
+ const labels=t(['#','Order','Before','After','Change'],['№','Порядок','До','После','Сдвиг']);
+ $('entries').querySelector('thead').innerHTML=cells(labels,'th');
+ rows.forEach(({order,inputs},i)=>[order,...inputs].forEach((el,n)=>el.setAttribute('aria-label',labels[n+1]+' '+(i+1))));
+ $('download').textContent=t('Save summary','Скачать сводку');
+ $('clear').textContent=t('Clear entries','Очистить');
+ document.querySelector('small').textContent=t('Change is the median of individual differences. This pilot cannot establish causation. The summary contains no individual scores.','Сдвиг — медиана индивидуальных изменений. Пилот не доказывает причинную связь. Сводка не содержит индивидуальных баллов.');
+ recalc();
+}
+$('lang').onclick=()=>{ru=!ru;render()};
+$('entries').oninput=recalc;
+$('clear').onclick=()=>{if(confirm(t('Clear all scores?','Удалить все оценки?'))){rows.forEach(({inputs,order},i)=>{inputs.forEach(x=>x.value='');order.selectedIndex=i%2});recalc()}};
+$('download').onclick=()=>{
+ const contents=['group,pairs,before_median,after_median,change_median,improved,improved_percent',...recalc().map(([,n,a,b,d,k],i)=>[['all','AB','BA'][i],n,...[a,b,d].map(x=>x==='—'?'':x),n?parseInt(k):'',n?Math.round(1000*parseInt(k)/n)/10:''].join(','))].join('\r\n');
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([contents],{type:'text/csv'}));link.download='school-tycoon-summary.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+render();
+</script>
+</html>

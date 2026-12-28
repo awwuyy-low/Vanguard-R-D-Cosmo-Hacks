@@ -1,0 +1,10 @@
+# Local design notes, production masters and work files
+/PLAN.md
+/sound-originals/
+/film.tmp.cjs
+/dist/*.png
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*

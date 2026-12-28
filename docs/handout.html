@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Tycoon · A / B</title>
+<style>
+@page{margin:17mm}
+body{font:16px/1.5 system-ui,sans-serif;color:#192f4b;margin:auto;max-width:740px;padding:1rem}
+header{display:flex;justify-content:space-between;padding:1rem 0;gap:10px}
+button{font:inherit;background:#ffcf36;color:inherit;border:2px solid;border-radius:12px;padding:.4rem .9rem;font-weight:bold}
+article{break-after:page}article:last-of-type{break-after:auto}
+h1{font-size:1.6rem;line-height:1.2;border-bottom:4px solid;padding-bottom:.6rem}
+p{font-size:.96rem}
+ol{padding-left:1.5rem}
+li{font-weight:550;margin:1.2rem 0}
+li:after{content:"";display:block;height:26mm;border-bottom:1px solid #8796a6}
+@media print{body{padding:0;font-size:12pt}header{display:none}}
+</style>
+<header><button id="lang">Русский</button><button id="swap">B → A</button><button id="print">Print</button></header>
+<article><h1>School Tycoon · A</h1><p></p><ol></ol></article>
+<article><h1>School Tycoon · B</h1><p></p><ol></ol></article>
+<script>
+let ru=false,swap=false;
+const sets=[
+ [
+ ['A kitchen serves 10 trays per minute. Checkout handles 5 per minute. Tables are available. Would you double kitchen capacity or open another identical checkout? What limit would you reach?',
+ 'A reading room has 24 seats. Everyone arrives at once and needs a seat for 10 minutes. The room closes in 20 minutes. Can 60 students finish? Explain and suggest a fix.',
+ 'Three equally sized classes finish lunch at rates of 100%, 90% and 65%. The target is 80% in each class. Has the school met it? Suggest a change to help the last group and name a cost.'],
+ ['At a school concert, staff check 12 tickets per minute. The entrance admits 7 people per minute. Would you double the checking team or open a second identical entrance? What limit would you reach?',
+ 'A lab has 18 computers. Everyone arrives at once and needs a computer for 12 minutes. The lab closes in 24 minutes. Can 45 students finish? Explain and suggest a fix.',
+ 'Three equally sized teams complete a lab at rates of 95%, 100% and 60%. The target is 80% in each team. Have all teams met it? Suggest a change to help the last team and name a cost.']
+ ],
+ [
+ ['Кухня выдаёт 10 подносов в минуту, касса обслуживает 5 человек в минуту. Свободные столы есть. Удвоить скорость кухни или открыть вторую такую же кассу? Сколько человек в минуту получится обслужить?',
+ 'В читальном зале 24 места. Все пришли одновременно, каждому нужно 10 минут. Зал закроется через 20 минут. Успеют ли 60 учеников? Объясни и предложи решение.',
+ 'В трёх одинаковых по размеру классах пообедали 100%, 90% и 65% учеников. Цель — не менее 80% в каждом классе. Достигнута ли цель? Предложи изменение для последнего класса и назови его цену.'],
+ ['На школьном концерте проверяют 12 билетов в минуту, а через вход проходят 7 человек в минуту. Удвоить число проверяющих или открыть второй такой же вход? Сколько человек в минуту получится пропустить?',
+ 'В кабинете 18 компьютеров. Все пришли одновременно, каждому нужно 12 минут. Кабинет закроется через 24 минуты. Успеют ли 45 учеников? Объясни и предложи решение.',
+ 'В трёх одинаковых по размеру командах работу выполнили 95%, 100% и 60% участников. Цель — не менее 80% в каждой команде. Достигнута ли цель? Предложи изменение для последней команды и назови его цену.']
+ ]
+];
+function draw(){
+ document.documentElement.lang=ru?'ru':'en';
+ document.querySelectorAll('article').forEach((el,n)=>{
+ const i=swap?1-n:n;
+ el.querySelector('h1').textContent='School Tycoon · '+(i?'B':'A');
+ el.querySelector('p').textContent=ru?'Не указывай имя. Кратко обоснуй ответы. Считай, что запасов достаточно, а между этапами и сменами нет задержек. В первой задаче поток людей непрерывный.':'Leave your name off the sheet. Give a brief reason for each answer. Assume enough supplies and no delay between steps or sessions. In question 1 people arrive continuously.';
+ el.querySelector('ol').innerHTML=sets[Number(ru)][i].map(q=>'<li>'+q+'</li>').join('');
+ });
+ document.querySelector('#lang').textContent=ru?'English':'Русский';
+ document.querySelector('#swap').textContent=swap?'A → B':'B → A';
+ document.querySelector('#print').textContent=ru?'Печать':'Print';
+}
+document.querySelector('#lang').onclick=()=>{ru=!ru;draw()};
+document.querySelector('#swap').onclick=()=>{swap=!swap;draw()};
+document.querySelector('#print').onclick=()=>window.print();
+draw();
+</script>
+</html>
