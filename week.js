@@ -5,6 +5,8 @@
   const tenth = value => Math.round(value * 10) / 10;
 
   class SchoolWeek {
+    static calendar(seed) { return Day.calendar(seed); }
+
     static next(day) {
       if (!day) return new Day();
       if (day.phase !== 'report' || day.index >= 4) return null;
@@ -19,14 +21,15 @@
       }
       return new Day({
         index: day.index + 1, opening: day.cash, residual,
+        seed: day.seed, extensions: day.extensions + Number(day.orders.some(o => o.key === 'extend')),
         owned: { till, tables, room, passage: day.owned.passage || day.corridor }
       });
     }
 
-    static admin() {
+    static admin(seed = 0) {
       const days = [];
       let yesterday = null;
-      for (let day = new Day(); day; day = this.next(day)) {
+      for (let day = new Day({ seed }); day; day = this.next(day)) {
         // This policy looks only at completed days. Buying a till once is
         // distinct from assigning a cashier to operate it each morning.
         if (yesterday?.peak.cash && !day.owned.till) day.toggle('till');
@@ -46,7 +49,8 @@
     }
 
     static score(days) {
-      if (!days.length || days.length > 5 || days.some((d, i) => d.phase !== 'report' || d.index !== i)) {
+      if (!days.length || days.length > 5 ||
+          days.some((d, i) => d.phase !== 'report' || d.index !== i || d.seed !== days[0].seed)) {
         throw new RangeError('Expected consecutive completed school days starting on Monday');
       }
       const reports = days.map(day => day.report());

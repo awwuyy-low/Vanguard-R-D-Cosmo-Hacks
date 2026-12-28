@@ -271,3 +271,106 @@ details{margin:.6rem 0}
  header .pill{padding-inline:.52rem;font-size:1.06rem}
 }
 
+
+/* Real school planning desk */
+#labEntry{position:absolute;right:var(--pad);top:6.4rem;pointer-events:auto;font-size:1.04rem;min-height:2.92rem;border-radius:1.4rem;padding:.45rem .95rem .72rem;gap:.42rem}
+#labEntry svg{width:1.85rem;height:1.85rem}
+.language{font-size:1.1rem;font-weight:1000}
+#lab{width:min(96vw,75rem);max-height:95dvh;padding:0;scrollbar-width:thin;font-size:1rem}
+#lab .labhead{position:sticky;top:0;z-index:2;left:0;transform:none;justify-content:space-between;width:100%;height:auto;padding:.8rem 1.4rem;background:var(--ink);color:white}
+.labhead>div{display:flex;align-items:center;gap:.65rem}
+.labhead h2{margin:0;font-size:1.58rem}
+.labhead>div:first-child svg{width:2.5rem;height:2.5rem}
+.labhead button{font-size:1rem;border-radius:.85rem;background:#385374;padding:.5rem .85rem}
+#labPrint{background:var(--gold);color:var(--ink)}
+#labExit{border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;padding:.4rem}
+#labExit svg{width:1.44rem;height:1.44rem}
+.labgrid{display:grid;grid-template-columns:21rem 1fr;gap:1.4rem;padding:1.2rem 1.4rem 1.35rem}
+.labgrid h3{line-height:1.15;font-size:1.24rem;margin:0;font-weight:1000}
+.labform{padding-right:1.3rem;border-right:.14rem dashed #d2cfbf}
+.labform p,.labnote{font-size:.91rem;color:#45607b;line-height:1.26;font-weight:760;margin:.52rem 0}
+#labFields,#labFields details div{display:grid;grid-template-columns:1fr 1fr;gap:.72rem}
+#labFields label{font-weight:900;font-size:.96rem;min-width:0}
+#labFields input{display:block;font:inherit;font-size:1.16rem;width:100%;padding:.3rem .55rem;background:white;color:var(--ink);border:.14rem solid #9bb0c1;box-shadow:inset 0 .15rem #edf2f5;border-radius:.78rem;margin-top:.2rem}
+#labFields input:invalid{border-color:#b23c25;background:#fff2df}
+#labFields details{grid-column:1/-1;margin:0}
+#labFields summary{margin:.26rem 0}
+#labError{color:#b23c25}
+.resetlab{color:#2366a2;display:flex;align-items:center;gap:.3rem}
+.resetlab svg{width:1.28rem}
+.labresults{min-width:0}
+.labmetrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.labmetrics>div{display:grid;padding:.6rem .65rem;background:#daecff;border-radius:.9rem}
+.labmetrics>div:nth-child(3){background:#ffe5c5}
+.labmetrics>div:last-child{background:#ece4ff}
+.labmetrics>div.hit{background:#c7f4dd}
+.labmetrics>div.low{background:#ffd8ce}
+.labmetrics b{font-size:1.32rem;letter-spacing:-.03em}
+.labmetrics small,.labcap small{font-size:.87rem;font-weight:850}
+.labcap,.legend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 .25rem}
+.labcap>b{color:#20679d}
+.scenario{display:grid;grid-template-columns:31% 1fr 12% 15%;gap:.32rem;width:100%;align-items:center;text-align:right;padding:.26rem .6rem;border-radius:.64rem;border:.125rem solid transparent;font-size:.99rem}
+.scenario>:first-child{text-align:left}
+.scenario.headings{font-size:.85rem;color:#476683;padding-block:.1rem}
+.scenario[aria-pressed=true]{background:#fff0b8;border-color:#e9b139}
+.scenario[aria-pressed=false]:hover{background:#deedff}
+.scenario:not(.headings)>span:first-of-type{position:relative;text-align:left;background:#e0ebf7;border-radius:.38rem;overflow:hidden}
+.scenario i{position:absolute;inset:0 auto 0 0;background:#90c7ff;border-radius:.38rem}
+.scenario[aria-pressed=true] i{background:#65ddb2}
+.scenario strong{position:relative;padding-inline:.52rem;font-weight:1000}
+.plot{border:.11rem solid #b7c8d9;background:white;border-radius:.86rem;padding:.32rem .76rem}
+.plot svg{display:block;width:100%;font:800 13px Nunito;fill:#344b69}
+.legend{font-size:.85rem;margin:0}
+.legend b{font-size:.92rem}
+.lab-insight{font-weight:950;margin-top:.5rem;padding:.56rem .75rem;background:#dff2ee;border-radius:.76rem;line-height:1.24}
+.lab-insight div{font-weight:800;font-size:.93rem;margin-top:.22rem}
+#paper{display:none}
+@media(max-width:800px) and (orientation:portrait){
+ #labEntry{top:2rem;left:calc(50% + .35rem);right:auto;transform:translateX(-50%);font-size:.96rem;max-width:12rem;line-height:1.12;gap:0;padding:.55rem .56rem .75rem}
+ #labEntry svg{display:none}
+ #lab{width:97vw;font-size:1.16rem}
+ #lab .labhead{padding:.68rem;gap:.4rem}
+ #lab .labhead>div:first-child svg{display:none}
+ #lab .labhead h2{font-size:1.38rem}
+ #lab .labhead button{white-space:nowrap;padding:.62rem}
+ .labgrid{grid-template-columns:1fr;padding:.85rem;gap:.8rem}
+ .labform{border-right:0;padding:0}
+ #labFields{grid-template-columns:repeat(4,1fr);gap:.42rem}
+ #labFields label{display:grid;font-size:1rem;align-content:space-between;line-height:1.18}
+ #labFields input{font-size:1.4rem;padding:.42rem}
+ #labFields details{grid-column:3/5}
+ #labFields details[open]{grid-column:1/-1}
+ .labmetrics{grid-template-columns:repeat(2,1fr)}
+ .scenario{font-size:1.09rem;padding:.56rem .38rem}
+ .labform p,.labnote,.labmetrics small,.legend span{font-size:1.04rem}
+}
+@media print{
+ body.lab-open,html:has(.lab-open){background:white;position:static;overflow:visible;display:block;height:auto;font-size:11pt}
+ .lab-open main,.lab-open dialog,.lab-open dialog::backdrop{display:none!important}
+ #paper{display:block;print-color-adjust:exact}
+ #paper h1{font-size:18pt}
+ #paper p{font-size:10pt}
+ #paper .labcap small{display:none}
+}
+
+
+.victory{padding:.6rem 1rem;border:var(--line) solid var(--ink);border-radius:.9rem;background:linear-gradient(110deg,#ffe58a,#fffbdf)}
+.victory b:first-child:before{content:"★ ";color:#92610a}
+@media(prefers-reduced-motion:no-preference){
+ .victory{animation:appear .35s ease-out}
+ .pair i,.scenario i{transform-origin:left;animation:bar-in .36s ease-out}
+ @keyframes bar-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+@media(max-width:680px) and (orientation:portrait){
+ #labEntry{left:50%;width:28vw;top:1.6rem;font-size:.96rem}
+ #tools{gap:.48rem}
+ .brand{width:min(30vw,12rem)}
+ #tools .round{width:min(9.2vw,3.45rem);height:min(9.2vw,3.45rem)}
+}
+@media(max-width:350px) and (orientation:portrait){
+ #labEntry{font-size:.9rem}
+ .labhead>div{gap:.35rem}
+ #lab .labhead button{font-size:.88rem}
+}
+

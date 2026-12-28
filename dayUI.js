@@ -1,7 +1,7 @@
 // School-day interface. The SchoolDay model owns all money, assignments and outcomes.
 function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,dismiss,
                          refresh,training,paused,speed,storage,chooseSpeed}) {
- let day=new SchoolDay(),lastLesson=0,history=[],admin;
+ let day=new SchoolDay({seed:2026}),lastLesson=0,history=[],admin;
  const days=()=>t(['Понедельник','Вторник','Среда','Четверг','Пятница'],['Monday','Tuesday','Wednesday','Thursday','Friday']);
  const titleDay=()=>days()[day.index];
  const events=()=>t(['Первая перемена','Учитель заболел','Ремонт столовой','Кружок роботов','Открытые двери'],['Lunch rush','Teacher out sick','Cafeteria repairs','Robotics club','Open house']);
@@ -23,7 +23,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
      history=(storage.history||[]).map(s=>SchoolDay.restore(s));
      if(history.length!==day.index)throw Error('History mismatch');
      lastLesson=Math.min(end,Math.max(0,Number(storage.lastLesson)||0));
-   }catch{ history=[];day=new SchoolDay() }
+   }catch{ history=[];day=new SchoolDay({seed:2026}) }
  }
  const save=()=>({state:day.save(),history:history.map(d=>d.save()),lastLesson});
  const get=()=>day.view();
@@ -61,7 +61,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
   return {
    club:eventText(),till:t('Нужен кассир. Можно поручить вторую кассу завхозу во время обеда за счёт его отдыха.','Needs a cashier. The caretaker can cover the till at lunch by giving up a break.'),
    tables:t('Ещё 12 мест до конца недели. Скорость кассы останется прежней.','Add 12 seats for the rest of the week. Checkout speed stays the same.'),
-   room:t('10 комплектов для робототехники. Для двух групп нужен второй педагог. Свободного зала для обеда не останется.','10 robotics kits. Splitting the class requires a second teacher. The spare lunch hall will no longer be available.'),
+   room:t('10 комплектов для робототехники. Для двух групп нужен второй педагог. Свободного зала для обеда не останется.','10 robotics kits. Splitting the class requires a second teacher. The spare lunch hall will no longer be available.')+(day.seed?t(' Выставка двух групп даёт +8 к настроению.',' A split-class showcase adds 8 wellbeing points.'):''),
    cashier:t('Одна смена. Откроет вторую кассу с начала обеда, если куплено оборудование.','One shift. Opens the second till from the start of lunch if it is installed.'),
    teacher:day.index===1?eventText():t('Одна смена. Поможет на практике или возьмёт половину 6А в лабораторию.','One shift. Can assist in class or take half of 6A to the lab.'),
    early:t('6А обедает с 11:55 до 12:10. Каждый из 20 учеников пропустит 5 минут робототехники. Остальные обедают с 12:00 до 12:15.','6A eats from 11:55 to 12:10. Each of the 20 students misses 5 minutes of robotics. Everyone else eats from 12:00 to 12:15.')
@@ -70,7 +70,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
  function scene(){
    const v=get(),p=phase(),a=v.items,sim=p==='lunch'?v.sim:null;
    const assigned=a.till&&(a.cashier||flag(v,'till'));
-   return {...sim,dayIndex:day.index,wide:day.owned.passage,club:a.club,phase:p==='report'?'evening':p==='last'?'lessons':p,
+   return {...sim,event:day.event,dayIndex:day.index,wide:day.owned.passage,club:a.club,phase:p==='report'?'evening':p==='last'?'lessons':p,
      phaseTime:p==='lessons'?v.lesson.time:p==='last'?13500+lastLesson:sim?.time||0,
      seats:sim?.seats||day.seats,registers:1+Number(a.till),staffedRegisters:1+Number(!!assigned),
      room:a.room,teacher:a.teacher,method:p==='lessons'?v.lesson.method:null,hall:p==='lunch'&&flag(v,'hall')};
@@ -177,11 +177,21 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
  function goal(){
    return t('Для победы набери больше баллов, чем администрация, сохрани бюджет и доведи долю завершённых обедов до 80% в каждом классе за неделю.','Win by beating the administration’s score, staying within budget and finishing at least 80% of lunches in every class over the week.');
  }
+ function extraEvent(){
+   const line={
+     none:'',
+     rain:day.owned.passage?t('Ливень. Широкий проход защищает от задержки.','Heavy rain. The wider passage avoids the delay.'):t('Ливень. Обход добавляет 15 секунд в каждую сторону.','Heavy rain adds 15 seconds each way.'),
+     grant:t('Школа получила грант. В бюджете уже есть дополнительные 180.','A grant added 180 to today’s budget.'),
+     delivery:t('Поставка задержалась. Кухня выдаёт 10 порций в минуту вместо 12.','A late delivery cuts kitchen service from 12 to 10 meals per minute.'),
+     mentor:t('Визит наставника. Наём педагога даст +8 к настроению.','A visiting mentor adds 8 wellbeing points if you hire a teacher.')
+   }[day.event];
+   return line?'<div class="lab-insight">'+line+'</div>':'';
+ }
  function briefing(inClass=false){
    const v=get();
    const options=[[],['teacher'],['tables','till','cashier'],['club','teacher'],['cashier','till','tables']][day.index];
    popup(titleDay()+' · '+events()[day.index],
-    '<p>'+eventText()+'</p>'+def(t('Остаток','Cash'),money(day.cash))+def(t('Мест','Seats'),day.seats)+
+    '<p>'+eventText()+'</p>'+extraEvent()+def(t('Остаток','Cash'),money(day.cash))+def(t('Мест','Seats'),day.seats)+
     def(t('Усталость Данияра утром','Daniyar’s morning fatigue'),day.fatigue+'%')+
     options.map(k=>'<div class="offer"><b>'+names()[k]+'</b>'+actBtn('buy-'+k,v.items[k]?'✓':icon('coin')+price(k),'btn minor',v.items[k]||!day.canToggle(k))+'</div>').join('')+
     (inClass?'<p class="note">'+t('На практике 6А учителя выберут лучший доступный вариант. Во вторник нанятый педагог нужен для 6Б.','Teachers use the best available setup for robotics. On Tuesday a hired teacher covers 6B.')+'</p>':'')+
@@ -204,11 +214,11 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
    const count=played.length,final=count===5;
    let html='';
    if(count){
-     admin??=SchoolWeek.admin();
+     admin??=SchoolWeek.admin(day.seed);
      const x=SchoolWeek.score(played),y=SchoolWeek.score(admin.slice(0,count));
      const won=x.eligible&&x.total>y.total;
      const worst=x.groups.indexOf(Math.min(...x.groups));
-     html+='<div class="duel"><b>'+t('Вы','You')+' '+x.total+'</b><b>'+t('Школа','Admin')+' '+y.total+'</b></div>'+
+     html+='<div class="duel '+(final&&won?'victory':'')+'"><b>'+t('Вы','You')+' '+x.total+'</b><b>'+t('Школа','Admin')+' '+y.total+'</b></div>'+
        '<p>'+ (final?(won?t('Победа! Все классы преодолели порог.','You win! Every class met the target.'):t('Неделя завершена. ','Week complete. ')+(x.total<=y.total?t('Для победы нужно больше баллов. ','You need a higher score. '):'')+(x.groups[worst]<80?group(worst)+t(' ниже порога в 80%.',' fell below 80%.') :'')):goal())+'</p>'+
        pair(t('Учёба','Learning')+' · 35%',x.learning,y.learning)+pair(t('Питание','Meals')+' · 30%',x.food,y.food)+
        pair(t('Настроение','Wellbeing')+' · 20%',x.wellbeing,y.wellbeing)+pair(t('Силы','Energy')+' · 15%',x.energy,y.energy)+
@@ -228,7 +238,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
    const v=get(),a=v.items;
    const entries=Object.keys(a).filter(k=>a[k]&&!day.owned[k]&&price(k));
    popup(titleDay()+' · '+t('Бюджет','Budget'),
-    def(t('На начало дня','Opening funds'),money(day.opening))+def(t('Финансирование','Funding'),'+1 200')+
+    def(t('На начало дня','Opening funds'),money(day.opening))+def(t('Финансирование','Funding'),'+1 200')+(day.grant?def(t('Грант','Grant'),'+'+day.grant):'')+
     def(t('Зарплаты · 9 человек','Payroll · 9 staff'),'−650')+def(t('Содержание школы','Maintenance'),'−150')+
     def(t('Еда · ','Meals · ')+day.stock+' × 2','−'+day.foodCost)+
     entries.map(k=>def(names()[k],'−'+money(price(k)))).join('')+
@@ -314,7 +324,7 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
    const info={
     till:v.items.cashier&&v.items.till?t('Касса уже работает.','Already staffed.'):!v.items.till?t('Сначала нужно было купить кассу.','A second till was required this morning.'):t('Завхоз займёт кассу до звонка. Его запас сил снизится на 25 пунктов.','Caretaker runs the till until the bell. Costs 25 energy.'),
     hall:v.items.room?t('Комната занята лабораторией.','The lab occupies the room.'):t('Ещё 12 мест до звонка. Уборка стоит 80. Остаток ','12 extra seats until the bell. Cleaning costs 80. Balance ')+money(v.cash-80)+'.',
-    extend:t('Ещё 3 минуты на обед. Каждый ученик потеряет 3 минуты следующего урока.','Add 3 minutes to lunch. Every student loses 3 minutes of the next lesson.')
+    extend:t('Ещё 3 минуты на обед. Каждый ученик потеряет 3 минуты следующего урока.','Add 3 minutes to lunch. Every student loses 3 minutes of the next lesson.')+(day.extensions?t(' Повторное продление. Настроение −'+day.extensions*5+', силы преподавателей −'+day.extensions*4+'.',' Repeated extension. Wellbeing −'+day.extensions*5+', teaching staff energy −'+day.extensions*4+'.'):t(' Повторение в другие дни снизит настроение и силы учителей.',' Repeating this on later days costs wellbeing and teacher energy.'))
    };
    popup(t('Приказы · осталось ','Orders left · ')+v.remaining,['till','hall','extend'].map(k=>
     '<div class="offer"><div><b>'+names()[k]+'</b><p>'+info[k]+'</p></div>'+
@@ -336,6 +346,9 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
     (r.guestCount?def(t('Поели гости','Visitors fed'),r.guests+' / 20'):'')+
     def(t('Практика 6А','6A robotics')+' · '+names()[get().lesson.method],'−'+lost.practice)+
     def(t('Ранний обед','Early lunch'),'−'+lost.early)+def(t('Продление обеда','Longer lunch'),'−'+lost.extend)+def(t('Опоздания','Late returns'),'−'+lost.late)+
+    (r.extensionMood?def(t('Повторные продления · настроение / силы','Repeat extensions · mood / energy'),'−'+r.extensionMood+' / −'+r.extensionEnergy):'')+
+    (r.labBonus?def(t('Выставка проектов · настроение','Lab showcase · wellbeing'),'+'+r.labBonus):'')+
+    (r.mentorBonus?def(t('Наставник · настроение','Mentor · wellbeing'),'+'+r.mentorBonus):'')+
     '<p>'+takeaway+'</p>'+def(t('Не прошли кассу','Missed checkout'),r.unserved)+def(t('Оплатили, но не доели','Paid but didn’t finish'),r.unfinished)+def(t('Поели, но опоздали','Finished but late'),r.late)+
     next(actBtn('budget',t('Бюджет','Budget')),actBtn('roster',t('Персонал','Staff')),actBtn('pupils-0',t('Все ученики','All students'),'btn minor'))+
     next(actBtn('board',t('Графики','Charts'),'btn minor'),actBtn('trial',t('Что, если…','What if…'),'btn minor'),day.index<4&&!day.owned.passage?actBtn('tomorrow',r.corridor?t('Ремонт ✓','Renovation ✓'):t('Ремонт','Renovate')):'',advanceButton()),true);
@@ -414,9 +427,13 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
      }
    }
  }
+ function restart(seed){
+   history=[];admin=null;day=new SchoolDay({seed});lastLesson=0;refresh(true,true);
+ }
  function reset(){
    popup(t('Сыграть заново?','Restart week?'),'<p>'+t('Начнётся новая неделя. Прогресс будет сброшен. Снова доступны 2 160 и базовая команда.','This resets your entire week. Start with 2,160 and the original staff.')+'</p>'+
-    next(actBtn('back',t('Отмена','Cancel')),actBtn('fresh',t('Начать заново','Restart'),'btn primary')));
+    '<p class="note">'+t('Сохрани порядок событий или попробуй один из 24 вариантов. Для обеих школ условия совпадут.','Replay the same events or try a different one of 24 calendars. Both schools face the same events.')+'</p>'+
+    next(actBtn('back',t('Отмена','Cancel')),actBtn('fresh',t('Те же события','Same events'),'btn minor'),actBtn('shuffle',t('Другие события','New events'),'btn primary')));
  }
  function menu(){
    popup(t('Настройки','Settings'),
@@ -441,7 +458,8 @@ function createDirector({$,t,icon,button,metric,row,time,money,portrait,popup,di
     keep:()=>{day.planCorridor(false);refresh(true);report()},
     invest:()=>{if(day.planCorridor(true)){refresh(true);report()}},
     ring:()=>{day.startLessons();refresh(false,true)},
-    fresh:()=>{history=[];day=new SchoolDay();lastLesson=0;refresh(true,true)},
+    fresh:()=>restart(day.seed),
+    shuffle:()=>restart(1+(day.seed+Math.floor(Math.random()*23))%24),
     pin:()=>key==='room'?shop('build'):key==='kitchen'?shop('build'):schedule(+key.slice(-1)),
     class:()=>schedule(+key),pupils:()=>pupils(+key),pupil:()=>pupil(+key),
     buy:()=>buy(key),

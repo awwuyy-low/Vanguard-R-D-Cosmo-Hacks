@@ -8,13 +8,13 @@
   const EATING = 300;
   const stations = () => ({ kitchen: 0, cash: 0, seats: 0 });
 
-  function pupil(id, early, wide) {
+  function pupil(id, early, wide, event) {
     const group = Math.floor(id / 20);
     // Spread the classes across the same corridor. Amina is near the middle
     // of her class, not permanently first just because her ID is zero.
     const order = (id + 11) % 20;
     const release = early && group !== 0 ? EARLY : 0;
-    const walk = 20 + group * 2 + (id * 17 + 3) % 9 - (wide ? 8 : 0);
+    const walk = 20 + group * 2 + (id * 17 + 3) % 9 + (wide ? -8 : event === 'rain' ? 15 : 0);
     const depart = release + 11 * order;
     return {
       id, group, order, walk, depart, deadline: release + BREAK, waitSeconds: 0,
@@ -35,7 +35,7 @@
   class LunchSim {
     constructor(choice = 'base', {
       seats = choice === 'tables' ? 48 : 36, guests = 0, stock = SIZE + guests,
-      registers = choice === 'cash' ? 2 : 1, wide = false, dayIndex = 0, tillDelay = 0
+      registers = choice === 'cash' ? 2 : 1, wide = false, dayIndex = 0, tillDelay = 0, event = 'none'
     } = {}) {
       if (!['base', 'tables', 'cash', 'early'].includes(choice)) throw new RangeError('Unknown lunch plan');
       if (![0, 20].includes(guests) || ![seats, stock].every(n => Number.isSafeInteger(n) && n >= 0 && n <= SIZE + guests)) {
@@ -44,13 +44,13 @@
       this.choice = choice;
       if (registers !== 1 && registers !== 2) throw new RangeError('Expected one or two tills');
       if (!Number.isSafeInteger(tillDelay) || tillDelay < 0) throw new RangeError('Invalid service delay');
-      this.options = { seats, stock, registers, guests, wide, dayIndex, tillDelay };
+      this.options = { seats, stock, registers, guests, wide, dayIndex, tillDelay, event };
       this.orders = [];
       this.duration = BREAK + (choice === 'early' ? EARLY : 0);
       this.time = 0;
       this.tick = 0;
       this.stock = stock;
-      this.students = Array.from({ length: SIZE + guests }, (_, id) => pupil(id, choice === 'early', wide));
+      this.students = Array.from({ length: SIZE + guests }, (_, id) => pupil(id, choice === 'early', wide, event));
       this.chairs = Array(seats).fill(null);
       this.lanes = Array(registers).fill(null);
       this.cook = null;
@@ -202,7 +202,7 @@
       if (!this.cook && kitchen.length && this.stock > 0) {
         this.cook = kitchen.shift();
         this.stock--;
-        this._move(this.cook, 'kitchen', 5);
+        this._move(this.cook, 'kitchen', this.options.event === 'delivery' ? 6 : 5);
       }
       for (let i = 0; i < this.lanes.length && cash.length; i++) {
         if (this.lanes[i]) continue;
@@ -238,7 +238,8 @@
       const { kitchen, cash, seats } = this.lines;
       return {
         choice: this.choice, time: this.time, duration: this.duration, done: this.done,
-        dayIndex: this.options.dayIndex, wide: this.options.wide, hall: this.orders.some(o => o.key === 'hall'),
+        dayIndex: this.options.dayIndex, wide: this.options.wide, event: this.options.event,
+        hall: this.orders.some(o => o.key === 'hall'),
         guests: this.options.guests, guestEaten: this.guestEaten,
         eaten: this.eaten, stock: this.stock, seats: this.chairs.length,
         free: this.chairs.filter(s => !s).length, registers: this.lanes.length,

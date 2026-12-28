@@ -5,7 +5,9 @@ const modal=$('modal'),canvas=$('world'),scene=new SchoolScene(canvas);
 const key='school-tycoon.v1';
 let saved={};
 try { saved=JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-let en=saved.en??(new URLSearchParams(location.search).get('lang')==='en'), muted=saved.muted===true, speed=[1,2,4].includes(saved.speed)?saved.speed:1;
+const params=new URLSearchParams(location.search);
+const lab=$('lab');
+let en=saved.en??(params.has('lang')?params.get('lang')==='en':location.protocol!=='file:'), muted=saved.muted===true, speed=[1,2,4].includes(saved.speed)?saved.speed:1;
 const actions=['cash','tables','early'];
 const choiceLabels=()=>({base:t('Без изменений','Original'),cash:t('Вторая касса','Second till'),tables:t('Ещё столы','More tables'),early:t('Ранний обед','Early lunch')});
 const cost={base:0,cash:700,tables:350,early:0};
@@ -39,7 +41,7 @@ function cue(ring=false){
   osc.connect(g).connect(audio.destination);osc.start(now);osc.stop(now+len);
  }
 }
-function running(){return (mode==='watch'||isDay())&&!paused&&!dragSeek&&!modal.open&&!document.hidden}
+function running(){return (mode==='watch'||isDay())&&!paused&&!dragSeek&&!modal.open&&!lab.open&&!document.hidden}
 function sound(){if(running()&&!muted&&(!isDay()||director.phase()==='lunch'))hall.play().catch(()=>{});else hall.pause()}
 function save(){
  try {localStorage.setItem(key,JSON.stringify({choice,mode,time:sim?.time,speed,en,muted,monday:director?.save()}))} catch {}
@@ -51,6 +53,7 @@ const round=(action,symbol,label)=>button(action,icon(symbol),'round',label);
 const row=(label,value)=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>';
 const metric=(sprite,id,label)=>'<div class="row" id="r-'+id+'">'+icon(sprite)+label+'<b id="'+id+'"></b></div>';
 function top(){
+ $('labEntry').innerHTML=icon('tray')+t('Моя настоящая школа','My real school');
  document.documentElement.lang=en?'en':'ru';
  canvas.setAttribute('aria-label',t('Школа в разрезе. Перетащите для перемещения.','School floor plan. Drag to move.'));
  $('header').innerHTML='<div class="pill">'+icon('calendar')+t('Понедельник','Monday')+'</div><div class="pill">'+icon('clock')+'<b id="clock"></b></div><div class="pill">'+icon('coin')+'<b>'+money(2000-cost[choice])+'</b></div>';
@@ -143,7 +146,8 @@ function render(){
  const top=$(compact?'info':'header').getBoundingClientRect().bottom;
  view=isDay()?director.scene():sim.view();
  view.insets={top,bottom:compact?rem*(h<=730?18:22):Math.max(h-$('bottom').getBoundingClientRect().top-rem,rem*9.1)};
- if(view.phase==='morning')view.idle=idleFrame/1000;
+ view.reduced=reduced;
+ if(view.phase==='morning'||view.phase==='evening')view.idle=idleFrame/1000;
  scene.draw(view);
  if(!isDay()||director.phase()==='lunch')syncHud(view);
  if(isDay())director.sync();
@@ -183,7 +187,7 @@ function tick(now){
     }else{sim.advance(n);if(sim.done)finish()}
   }
  }
- if(isDay() && director.phase()==='morning' && !modal.open && !document.hidden && !reduced && now-idleFrame>90){dirty=true;idleFrame=now}
+ if(isDay() && ['morning','report'].includes(director.phase()) && !lab.open && !modal.open && !document.hidden && !reduced && now-idleFrame>90){dirty=true;idleFrame=now}
  if(dirty)render();
  requestAnimationFrame(tick);
 }
@@ -222,7 +226,7 @@ function station(id){
  const v=view;
  const options={
   cash:[t('Касса','Checkout'),(v.staffedRegisters??v.registers)*6,t('После оплаты ученик ищет свободный стул.','Students look for a free seat after paying.')],
-  kitchen:[t('Раздача','Serving counter'),12,t('Повар выдаёт одну порцию каждые 5 секунд. Осталось порций','The cook serves a meal every 5 seconds. Portions left')+' — '+v.stock+'.'],
+  kitchen:[t('Раздача','Serving counter'),v.event==='delivery'?10:12,(v.event==='delivery'?t('Поставка задержалась. Осталось порций','Late delivery. Portions left'):t('Повар выдаёт одну порцию каждые 5 секунд. Осталось порций','The cook serves a meal every 5 seconds. Portions left'))+' — '+v.stock+'.'],
   seats:[t('Обеденный зал','Dining hall'),null,t('Стул закрепляется за учеником, пока тот идёт к столу и ест. Обед занимает 5 минут.','Seats are reserved while students walk to them and eat. Eating takes 5 minutes.')]
  };
  const [label,rate,description]=options[id],r=sim.report();
@@ -278,6 +282,9 @@ function play(){
  else{paused=!paused;bottom();last=0;sound();save()}
 }
 function act(action){
+ if(action==='lab'){
+   openSchoolLab(lab,t,icon);sound();return;
+ }
  if(action==='monday'){refreshDay(true);director.restoreWindow();return}
  if(isDay()&&action.startsWith('d-'))return director.act(action.slice(2));
  if(isDay()&&action==='amina')return director.act('pupil-0');
@@ -323,6 +330,7 @@ modal.addEventListener('click',e=>{
  const r=modal.getBoundingClientRect();
  if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dismiss();
 });
+lab.addEventListener('close',()=>{last=0;sound()});
 let dragSeek=false;
 document.addEventListener('input',e=>{
  if(e.target.id!=='seek')return;
@@ -348,7 +356,7 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',()=>drag=null);
 document.addEventListener('keydown',e=>{
- if(modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(lab.open||modal.open||e.ctrlKey||e.altKey||e.metaKey)return;
  if(e.code==='Space' && e.target.tagName==='BUTTON' && e.target.matches(':focus-visible') && e.target.closest('#tools,#markers,#message'))return;
  if(e.code==='Space'){e.preventDefault();if(!e.repeat){cue();play()}}
  else if(e.key==='Escape'){if(zoom>1)setZoom(1);else settings()}
@@ -372,5 +380,6 @@ if(['watch','report'].includes(saved.mode)&&['base',...actions].includes(saved.c
  init(saved.choice,saved.time,saved.mode,true);if(saved.mode==='report')report();
 }else if(saved.mode==='choose'&&saved.monday)init();
 else{refreshDay(true);director.restoreWindow()}
+if(params.get('mode')==='school')act('lab');
 requestAnimationFrame(tick);
 })();

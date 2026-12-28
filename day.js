@@ -18,11 +18,30 @@
   ];
 
   class SchoolDay {
-    constructor({ index = 0, opening = costs.capital, owned = {}, residual = {} } = {}) {
+    // A seed ranks one of the 4! event orders. Unlike random draws, this
+    // calendar is independent of clicks, speed, saves and the other school.
+    static calendar(seed = 0) {
+      if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError('Invalid calendar seed');
+      if (seed === 0) return Array(5).fill('none');
+      const events = ['mentor', 'grant', 'delivery', 'rain'];
+      const calendar = ['none'];
+      let rank = seed % 24;
+      for (const stride of [6, 2, 1, 1]) {
+        calendar.push(events.splice(Math.floor(rank / stride), 1)[0]);
+        rank %= stride;
+      }
+      return calendar;
+    }
+
+    constructor({ index = 0, opening = costs.capital, owned = {}, residual = {}, seed = 0, extensions = 0 } = {}) {
       if (!Number.isInteger(index) || !lastChance[index] || !Number.isSafeInteger(opening) || opening < 0) {
         throw new RangeError('Invalid opening state');
       }
+      if (!Number.isInteger(extensions) || extensions < 0 || extensions > index) throw new RangeError('Invalid extension count');
       this.index = index;
+      this.seed = seed;
+      this.event = SchoolDay.calendar(seed)[index];
+      this.extensions = extensions;
       this.opening = opening;
       this.owned = Object.fromEntries(['till', 'tables', 'room', 'passage'].map(k => [k, !!owned[k]]));
       this.residual = { ...residual };
@@ -40,10 +59,13 @@
     get seats() { return 36 + (this.items.tables ? 12 : 0) - (this.index === 2 ? 12 : 0); }
     get stock() { return this.index === 4 ? 140 : 120; }
     get foodCost() { return this.stock * 2; }
+    get grant() { return this.event === 'grant' ? 180 : 0; }
+    get extensionMood() { return this.sim?.orders.some(o => o.key === 'extend') ? 5 * this.extensions : 0; }
+    get extensionEnergy() { return this.sim?.orders.some(o => o.key === 'extend') ? 4 * this.extensions : 0; }
     get fatigue() { return this.residual.t1 || 0; }
     get cash() {
       const spent = keys.reduce((sum, k) => sum + (this.items[k] && !this.owned[k] ? prices[k] : 0), 0);
-      return this.opening + net + costs.food - this.foodCost - spent - this.orders.reduce((sum, o) => sum + orderPrices[o.key], 0)
+      return this.opening + this.grant + net + costs.food - this.foodCost - spent - this.orders.reduce((sum, o) => sum + orderPrices[o.key], 0)
         - (this.corridor ? prices.corridor : 0);
     }
     // The forecast assumes normal protected expenses and no more purchases.
@@ -106,7 +128,7 @@
       const choice = early ? 'early' : registers === 2 ? 'cash' : tables ? 'tables' : 'base';
       this.sim = new Lunch(choice, {
         seats: this.seats, registers, guests: this.stock - 120, stock: this.stock,
-        dayIndex: this.index, wide: this.owned.passage,
+        dayIndex: this.index, wide: this.owned.passage, event: this.event,
         tillDelay: this.items.cashier ? 0 : Math.ceil((this.residual.keeper || 0) / 10)
       });
       this.phase = 'lunch';
@@ -141,8 +163,10 @@
 
     get staff() {
       const roster = [];
+      const extensionLoad = this.extensionEnergy;
       const add = (id, lesson, lunch, fatigue) => roster.push({
-        id, lesson, lunch, energy: Math.max(0, 100 - (this.residual[id] || 0) - Math.round(fatigue))
+        id, lesson, lunch, energy: Math.max(0, 100 - (this.residual[id] || 0) - Math.round(fatigue)
+          - (lesson === 'teach' ? extensionLoad : 0))
       });
       const { early, teacher, cashier, till } = this.items;
       const ordered = key => this.sim?.orders.some(o => o.key === key);
@@ -187,6 +211,7 @@
 
     view() {
       return {
+        seed: this.seed, event: this.event, extensions: this.extensions, grant: this.grant,
         index: this.index, opening: this.opening, owned: { ...this.owned }, fatigue: this.fatigue,
         seats: this.seats, stock: this.stock, foodCost: this.foodCost,
         phase: this.phase, cash: this.cash, friday: this.friday, items: { ...this.items }, corridor: this.corridor,
@@ -216,13 +241,19 @@
       const staff = this.staff;
       const active = staff.filter(person => person.lesson !== 'absent');
       const clubBonus = this.index !== 3 ? 0 : this.items.club ? 6 : -6;
+      const mentorBonus = this.event === 'mentor' && this.items.teacher ? 8 : 0;
+      // The original calendar had no open exhibitions; preserve its reports.
+      const labBonus = this.seed !== 0 && this.method === 'split' ? 8 : 0;
+      const extensionMood = this.extensionMood;
       const moods = result.students.map(s => {
         const mood = 100 - s.waitSeconds / 16 - (s.finished === null ? 32 : 0) -
-          (s.reason === 'late' ? 6 : 0) + clubBonus;
+          (s.reason === 'late' ? 6 : 0) + clubBonus + mentorBonus + labBonus - extensionMood;
         return Math.max(0, Math.min(100, mood));
       });
       return {
         ...result, cash: this.cash, friday: this.friday, lessons: 5, corridor: this.corridor,
+        seed: this.seed, event: this.event, grant: this.grant, mentorBonus, labBonus,
+        extensionMood, extensionEnergy: this.extensionEnergy,
         planned, actual, lost, lateMinutes, learning: Math.round(1000 * actual / planned) / 10,
         wellbeing: Math.round(moods.reduce((sum, value) => sum + value, 0) / moods.length),
         energy: Math.round(active.reduce((sum, s) => sum + s.energy, 0) / active.length), staff
@@ -231,6 +262,7 @@
 
     save() {
       return {
+        seed: this.seed, extensions: this.extensions,
         index: this.index, opening: this.opening, owned: { ...this.owned },
         residual: { ...this.residual }, atDecision: [...this.atDecision],
         phase: this.phase, items: { ...this.items }, lesson: this.lesson, corridor: this.corridor,
